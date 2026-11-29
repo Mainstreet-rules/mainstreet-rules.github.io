@@ -40,7 +40,12 @@ const json = JSON.stringify({
 const tpl = fs.readFileSync(TPL, 'utf8');
 if (tpl.indexOf('__BOOK_JSON__') === -1) throw new Error('template is missing the __BOOK_JSON__ placeholder');
 
-const out = tpl.split('__BOOK_JSON__').join(json);
+// The template is an artifact-style fragment (the artifact host adds the
+// document skeleton). GitHub Pages serves it raw, so give the public page its
+// own doctype and viewport, or phones lay it out at desktop width.
+const head = '<!doctype html>\n<meta charset="utf-8">\n' +
+             '<meta name="viewport" content="width=device-width, initial-scale=1">\n';
+const out = head + tpl.split('__BOOK_JSON__').join(json);
 fs.mkdirSync(path.dirname(OUT), {recursive: true});
 fs.writeFileSync(OUT, out, 'utf8');
 

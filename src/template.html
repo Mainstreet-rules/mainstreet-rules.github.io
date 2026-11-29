@@ -18,9 +18,9 @@
 
     --rs:1;              /* reading scale, set by the Aa button */
     --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
-    --green:#3ddc77;
-    --green-deep:#1f8b4c;
-    --green-wash:rgba(61,220,119,.10);
+    --green:#34d399;
+    --green-deep:#059669;
+    --green-wash:rgba(16,185,129,.10);
     --amber:#e3b341;
     --red:#e5534b;
 
@@ -50,7 +50,7 @@
   a:hover{text-decoration:underline}
 
   :focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:2px}
-  ::selection{background:rgba(61,220,119,.28);color:#fff}
+  ::selection{background:rgba(16,185,129,.28);color:#fff}
 
   /* ---------- shell ---------- */
 
@@ -77,7 +77,7 @@
   .sigil{
     width:34px;height:34px;flex:none;display:grid;place-items:center;
     border:1px solid var(--green-deep);
-    background:linear-gradient(160deg,rgba(61,220,119,.18),transparent 70%);
+    background:linear-gradient(160deg,rgba(16,185,129,.18),transparent 70%);
     color:var(--green);
   }
 
@@ -147,7 +147,7 @@
 
   .bar{
     position:sticky;top:0;z-index:20;
-    display:flex;align-items:center;gap:14px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
     padding:12px var(--pad);
     background:rgba(5,7,6,.9);
     backdrop-filter:blur(10px);
@@ -266,7 +266,7 @@
   /* ---------- section page ---------- */
 
   .sec-head{padding:clamp(36px,6vw,64px) 0 30px;border-bottom:1px solid var(--line)}
-  .group{padding-top:56px;scroll-margin-top:78px}
+  .group{padding-top:56px;scroll-margin-top:var(--barH,63px)}
   .group-head{
     display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
     padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid var(--line-soft);
@@ -281,7 +281,7 @@
   .ico.h2{font-size:1em;margin-right:.45em}
   .card .ico.big{margin-top:0}
 
-  .rule{padding:30px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:86px}
+  .rule{padding:30px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:calc(var(--barH,63px) + 20px)}
   .rule:target{
     background:linear-gradient(90deg,var(--green-wash),transparent 70%);
     box-shadow:-14px 0 0 0 var(--green-wash),-16px 0 0 0 var(--green);
@@ -306,6 +306,35 @@
     font-family:var(--mono);font-size:13.5px;color:var(--green);
     background:var(--raise);padding:1px 5px;border:1px solid var(--line);
   }
+  /* optional worked example under a rule, closed until asked for */
+  .rule .ex{margin:14px 0 0;border-left:2px solid var(--green-deep);background:var(--green-wash)}
+  .rule .ex summary{
+    cursor:pointer;padding:9px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--green);list-style-position:inside;
+  }
+  .rule .ex .body{margin:0;padding:0 14px 12px;font-size:calc(15.5px * var(--rs))}
+  /* a reference to another rule, shown by name */
+  .xref{
+    font:inherit;color:var(--green);background:none;border:0;padding:0;cursor:pointer;
+    text-decoration:underline;text-decoration-color:var(--green-deep);text-underline-offset:3px;
+  }
+  .xref:hover{text-decoration-color:var(--green)}
+
+  /* section tabs: always on screen, scroll sideways on a phone */
+  .tabs{
+    order:9;flex:1 1 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+    margin:2px calc(var(--pad) * -1) -12px;padding:0 var(--pad) 10px;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+    padding:8px 13px;border:1px solid var(--line);background:var(--panel);color:var(--text-dim);
+    font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;
+  }
+  .tab:hover{border-color:var(--green-deep);color:var(--text)}
+  .tab[aria-current="page"]{border-color:var(--green);background:var(--green-wash);color:#fff}
+  .tab .ico{font-size:14px}
+  .rule .was{margin:12px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
 
   .flag{
     font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
@@ -386,7 +415,7 @@
   .h-crumb{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
   .h-title{font-weight:600;font-size:16.5px;color:#fff;margin-bottom:6px}
   .h-snip{font-size:calc(15.5px * var(--rs));line-height:1.6;color:var(--text-dim)}
-  mark{background:rgba(61,220,119,.22);color:#fff;padding:0 2px}
+  mark{background:rgba(16,185,129,.22);color:#fff;padding:0 2px}
 
   /* ---------- changelog ---------- */
 
@@ -434,7 +463,7 @@
 
   .ed-only{display:none}
   body.editing .ed-only{display:inline-flex}
-  body.editing .rule:hover{background:rgba(61,220,119,.03)}
+  body.editing .rule:hover{background:rgba(16,185,129,.03)}
 
   .rule-tools{display:none;gap:4px;flex:none}
   body.editing .rule-tools{display:flex}
@@ -644,6 +673,26 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   }
+
+  /* The section tabs in the top bar are the navigation now; the old side menu
+     (and the phone button that opened it) stay in the markup but are not shown. */
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .nav,.burger,body.nav-open .scrim{display:none!important}
+
+  /* jump to one page of the section you are in */
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .jump button{
+    display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+    padding:7px 12px;border:1px solid var(--line);background:var(--panel);color:var(--text-dim);
+    font:inherit;font-size:13px;
+  }
+  .jump button:hover{border-color:var(--green-deep);color:var(--text)}
+
+  /* phones: with no menu button, search and the text-size button share one row */
+  @media (max-width:720px){
+    .search{order:1;flex:1 1 0;min-width:0}
+    .bar-right{order:2;margin-left:0}
+  }
 </style>
 
 <div class="shell">
@@ -687,6 +736,8 @@
         <button class="btn hide" id="adminBtn">🛡️ Admin</button>
         <button class="btn hide" id="editBtn">Edit rulebook</button>
       </div>
+
+      <div class="tabs" id="tabs" role="navigation" aria-label="Sections"></div>
     </div>
 
     <div class="restore" id="restoreBar">
@@ -826,7 +877,9 @@ function refreshStats(){
 function buildIndex(){
   const idx = [];
   BOOK.forEach(sec=>(sec.groups||[]).forEach(gr=>gr.rules.forEach(r=>{
-    idx.push({sec,gr,r,text:(r.id+' '+r.t+' '+String(r.b).replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ')});
+    /* old IDs a rule absorbed (`was`) and its example are searchable too */
+    idx.push({sec,gr,r,text:(r.id+' '+r.t+' '+(r.was||[]).join(' ')+' '
+      +String(r.b+' '+(r.ex||'')).replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ')});
   })));
   return idx;
 }
@@ -875,6 +928,18 @@ function renderNav(activeId){
       + '</button>' + subs;
   }).join('');
   renderMeter();
+  renderTabs(activeId);
+}
+
+function renderTabs(activeId){
+  const tabs = $('#tabs');
+  if(!tabs) return;
+  tabs.innerHTML = '<button class="tab" data-goto=""'+(activeId?'':' aria-current="page"')+'>'+glyph('🏠','sm')+'Home</button>'
+    + BOOK.map(sec=>'<button class="tab" data-goto="'+sec.id+'"'+(sec.id===activeId?' aria-current="page"':'')+'>'
+      + glyph(sec.emoji,'sm') + esc(sec.name) + '</button>').join('');
+  const cur = tabs.querySelector('[aria-current]');
+  if(cur) tabs.scrollLeft = cur.offsetLeft - tabs.clientWidth/2 + cur.offsetWidth/2;
+  syncBarHeight();
 }
 
 /* ---------------- views ---------------- */
@@ -884,7 +949,7 @@ function viewHome(){
     + '<div class="stamp"><span class="dot"></span> Last updated '+esc(lastUpdated())+' · '+totalRules()+' rules</div>'
     + '<div class="eyebrow">Mainstreet RP</div>'
     + '<h1>The Rulebook</h1>'
-    + '<p class="lede">Everything you agree to by spawning into the city. Read it through once, then search it whenever a scene goes sideways. Every rule has an ID — if staff tell you that you broke <strong>CMB-02</strong>, this is where you find out what that means.</p>'
+    + '<p class="lede">Everything you agree to by spawning into the city. Read it through once, then search it whenever a scene goes sideways. If staff quote a rule number, type it into search to find the rule.</p>'
     + '<div class="cards">' + BOOK.map(sec=>
         '<button class="card" data-goto="'+sec.id+'">' + glyph(sec.emoji,'big')
         + '<span style="flex:1"><h3>'+esc(sec.name)+'</h3><p>'+esc(sec.blurb)+'</p>'
@@ -892,21 +957,31 @@ function viewHome(){
       ).join('') + '</div>'
     + '<section class="quick"><h2>If you read nothing else</h2>'
     + '<p class="sub">The rules that come up in almost every report.</p><ol>'
-    + '<li><b>Stay in character.</b> From spawn to logout. Never go OOC to argue, explain yourself, or get out of what is happening to your character.</li>'
-    + '<li><b>30-second interaction.</b> Out of the car, a real conversation, a valid RP reason — before anyone shoots.</li>'
-    + '<li><b>Value your life.</b> Outnumbered and outgunned means your character acts like it.</li>'
-    + '<li><b>New Life Rule.</b> You forget how you died and stay away from the scene for 15 minutes.</li>'
+    + '<li><b>Stay in character.</b> From spawn to logout. OOC only in approved support situations or staff sits.</li>'
+    + '<li><b>30-second interaction.</b> Words spoken, out of the car and out of a green zone, a valid RP reason, before anyone shoots.</li>'
+    + '<li><b>Fear RP.</b> Two or more guns on you means you comply.</li>'
+    + '<li><b>New Life Rule.</b> 10 minutes before you engage anyone from a past scene again.</li>'
     + '<li><b>No metagaming.</b> Discord, streams and out-of-city calls don\'t exist to your character.</li>'
-    + '<li><b>Never log out mid-scene.</b> Wait until the situation has fully concluded.</li>'
-    + '<li><b>Three warnings on a compound.</b> Someone must be warned to leave three times before they can be shot — and that is void the moment they are actually leaving. It works both ways.</li>'
-    + '<li><b>KOS and NCO are never self-issued.</b> Both need Illegal Team documentation and management approval.</li>'
-    + '</ol><div class="legend"><span class="txt">Markers used through the book:</span>'
-    + MARKERS.map(markerChip).join('')
-    + '</div></section></header></div>';
+    + '<li><b>Never leave a scene early.</b> No logging out, switching characters or going OOC to escape.</li>'
+    + '<li><b>Three warnings on a compound.</b> Only then can the owners shoot, and never at someone who is leaving.</li>'
+    + '<li><b>KOS and NCO are never self-issued.</b> Both need Illegal Management approval.</li>'
+    + '</ol></section></header></div>';
+}
+
+/* Rule text refers to other rules by ID ("(CMB-02)"). Readers never see IDs,
+   so each reference becomes a link that shows that rule's name. An ID that
+   no longer resolves is left as plain text. */
+function linkRefs(html){
+  return String(html).replace(/\b([A-Z]{2,4}-\d{2})\b/g, (m, id)=>{
+    const f = findRule(id);
+    return f ? '<button class="xref" data-goto="'+f.sec.id+'" data-rule="'+f.r.id+'">'+esc(f.r.t)+'</button>' : m;
+  });
 }
 
 function ruleHTML(sec,gr,r,i,n){
-  const flag = r.f ? markerChip(markerById(r.f)) : '';
+  /* IDs and markers are for staff: shown only while editing */
+  const flag = (editing && r.f) ? markerChip(markerById(r.f)) : '';
+  const rid  = editing ? '<span class="rid">'+esc(r.id)+'</span>' : '';
   const tools = !mayEdit(sec.id) ? '' : '<span class="rule-tools">'
     + '<button class="icon-btn" data-redit="'+r.id+'" title="Edit this rule" aria-label="Edit rule '+esc(r.id)+'">✎</button>'
     + '<button class="icon-btn" data-rmove="'+r.id+'" data-dir="-1" title="Move up" aria-label="Move rule up"'+(i===0?' disabled':'')+'>↑</button>'
@@ -916,10 +991,12 @@ function ruleHTML(sec,gr,r,i,n){
         : '<button class="icon-btn" disabled title="Only the owner can remove rules">✕</button>')
     + '</span>';
 
-  const form = (openRule===r.id) ? ruleFormHTML(r) : '<div class="body">'+r.b+'</div>';
+  const form = (openRule===r.id) ? ruleFormHTML(r) : '<div class="body">'+linkRefs(r.b)+'</div>'
+    + (r.ex ? '<details class="ex"><summary>Example</summary><div class="body">'+linkRefs(r.ex)+'</div></details>' : '')
+    + ((editing && (r.was||[]).length) ? '<p class="was">Also cited as '+r.was.map(esc).join(', ')+'</p>' : '');
 
   return '<article class="rule" id="'+sec.id+'/'+r.id+'" data-rule="'+r.id+'" data-group="'+gr.id+'">'
-    + '<div class="rule-head"><span class="rid">'+esc(r.id)+'</span><h4>'+esc(r.t)+'</h4>'+flag
+    + '<div class="rule-head">'+rid+'<h4>'+esc(r.t)+'</h4>'+flag
     + '<button class="link-btn" data-copy="'+sec.id+'/'+r.id+'" title="Copy link to this rule" aria-label="Copy link to rule '+esc(r.id)+'">'
     + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'
     + '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>'
@@ -927,17 +1004,13 @@ function ruleHTML(sec,gr,r,i,n){
 }
 
 function ruleFormHTML(r){
-  const pick = (id,label,tone) =>
-    '<button class="pick tone-'+tone+((r.f||'')===id?' on':'')+'" data-setflag="'+esc(id)+'">'+label+'</button>';
+  /* markers are no longer shown to readers, so the editor no longer offers them */
   return '<div class="form">'
     + '<div><label for="f-t">Rule title</label><input id="f-t" type="text" data-bind="t" value="'+esc(r.t)+'"></div>'
-    + '<div><label>Marker</label><div class="picks">'
-    +   MARKERS.map(m=>pick(m.id, (m.emoji?esc(m.emoji)+' ':'')+esc(m.label), esc(m.tone||'grey'))).join('')
-    +   pick('','No marker','none')
-    +   '<button class="btn ghost" id="markersBtn" style="margin-left:auto">Edit markers…</button>'
-    + '</div></div>'
     + '<div><label for="f-b">Rule text</label><textarea id="f-b" data-bind="b">'+esc(htmlToText(r.b))+'</textarea>'
     + '<p class="hint">Blank line starts a new paragraph · a line starting with “- ” becomes a bullet · &lt;strong&gt;bold&lt;/strong&gt;, &lt;em&gt;italic&lt;/em&gt; and &lt;code&gt;/commands&lt;/code&gt; work inline.</p></div>'
+    + '<div><label for="f-ex">Example (optional)</label><textarea id="f-ex" data-bind="ex" style="min-height:80px">'+esc(htmlToText(r.ex||''))+'</textarea>'
+    + '<p class="hint">Shown under the rule as a closed “Example” box. Leave empty for none — only add one where the rule needs it.</p></div>'
     + '<div class="actions"><button class="btn" data-rclose="1">Done</button></div>'
     + '</div>';
 }
@@ -955,7 +1028,7 @@ function groupHTML(sec,g,gi){
                    : '<button class="icon-btn" disabled title="Only the owner can remove pages">✕</button>')
       + '</span></div>'
     : '<div class="group-head"><h2>'+glyph(g.emoji,'h2')+esc(g.name)+'</h2>'
-      + '<span class="gid">'+g.rules.length+' rule'+(g.rules.length===1?'':'s')+' · '+esc(prefixesOf(g))+'</span></div>';
+      + '<span class="gid">'+g.rules.length+' rule'+(g.rules.length===1?'':'s')+'</span></div>';
 
   const add = (editing && mayEdit(sec.id)) ? '<div class="add-row"><button class="btn" data-gadd="'+g.id+'">+ Add rule to this page</button></div>' : '';
 
@@ -1002,7 +1075,11 @@ function viewSection(sec){
       + '<input class="ed-input ed-h1" data-sname value="'+esc(sec.name)+'" aria-label="Section name"></div>'
       + '<textarea class="ed-input" data-sblurb aria-label="Section description" style="min-height:70px">'+esc(sec.blurb)+'</textarea></header>'
     : '<header class="sec-head"><div class="eyebrow">Section '+(i+1)+' of '+BOOK.length+'</div>'
-      + '<h1>'+glyph(sec.emoji,'h1')+esc(sec.name)+'</h1><p class="lede">'+esc(sec.blurb)+'</p></header>';
+      + '<h1>'+glyph(sec.emoji,'h1')+esc(sec.name)+'</h1><p class="lede">'+esc(sec.blurb)+'</p>'
+      + ((sec.groups||[]).length > 1 ? '<nav class="jump" aria-label="Pages in this section">'
+          + sec.groups.map(g=>'<button data-goto="'+sec.id+'" data-group="'+g.id+'">'+glyph(g.emoji,'sm')+esc(g.name)+'</button>').join('')
+          + '</nav>' : '')
+      + '</header>';
 
   const locked = (editing && !mayEdit(sec.id))
     ? '<div class="no-rights">You are set up to edit other sections, so ' + esc(sec.name)
@@ -1159,17 +1236,19 @@ function viewSearch(query){
   const hits = INDEX.filter(e=>e.text.toLowerCase().includes(q));
   if(!hits.length){
     return '<div class="wrap"><div class="results-head"><div class="eyebrow">Search</div><h1>No matches</h1>'
-      + '<p class="lede">Nothing in the book mentions “'+esc(query)+'”. Try a shorter word, or a rule ID like CMB-02.</p></div></div>';
+      + '<p class="lede">Nothing in the book mentions “'+esc(query)+'”. Try a shorter word, or a rule number like CMB-02.</p></div></div>';
   }
   return '<div class="wrap"><div class="results-head"><div class="eyebrow">Search</div><h1>'
     + hits.length + ' result' + (hits.length>1?'s':'') + '</h1></div>'
     + hits.map(e=>{
-        const plain = e.text.replace(e.r.id,'').replace(e.r.t,'').trim();
+        const plain = String(e.r.b+' '+(e.r.ex||'')).replace(/<[^>]+>/g,' ')
+          .replace(/\b[A-Z]{2,4}-\d{2}\b/g, id=>{ const f = findRule(id); return f ? f.r.t : id; })
+          .replace(/\s+/g,' ').trim();
         const at = plain.toLowerCase().indexOf(q);
         const from = Math.max(0, at-70);
         const snip = (from>0?'…':'') + plain.slice(from, from+200) + (plain.length>from+200?'…':'');
         return '<button class="hit" data-goto="'+e.sec.id+'" data-rule="'+e.r.id+'">'
-          + '<div class="h-crumb">'+esc(e.sec.emoji||'')+' '+esc(e.sec.name)+' · '+esc(e.gr.name)+' · '+esc(e.r.id)+'</div>'
+          + '<div class="h-crumb">'+esc(e.sec.emoji||'')+' '+esc(e.sec.name)+' · '+esc(e.gr.name)+'</div>'
           + '<div class="h-title">'+esc(e.r.t)+'</div><div class="h-snip">'+esc(snip)+'</div></button>';
       }).join('') + '</div>';
 }
@@ -1205,7 +1284,14 @@ let route = {sec:null, rule:null, group:null, admin:false};
 function readUrl(){
   const h = decodeURIComponent(location.hash.replace(/^#/,''));
   const parts = h.split('/');
-  route = {sec: BOOK.some(x=>x.id===parts[0]) ? parts[0] : null, rule: parts[1]||null, group:null, admin: parts[0]==="admin"};
+  /* Old links keep working after a reshuffle: a section answers to its old
+     ids (`alias`), and a rule is found by its id or the ids it absorbed
+     (`was`), wherever it lives now. #CMB-02 on its own works too. */
+  let sec = BOOK.find(x=>x.id===parts[0]) || BOOK.find(x=>(x.alias||[]).indexOf(parts[0])>-1);
+  let rule = parts[1] || null;
+  const f = findRule(rule || parts[0]);
+  if(f && (rule || !sec)){ sec = f.sec; rule = f.r.id; }
+  route = {sec: sec ? sec.id : null, rule: rule, group:null, admin: parts[0]==="admin"};
 }
 
 function render(){
@@ -1299,15 +1385,23 @@ function findRule(id){
       if(i>-1) return {sec, g, r:g.rules[i], i};
     }
   }
+  /* an old ID that was merged into another rule */
+  for(const sec of BOOK){
+    for(const g of (sec.groups||[])){
+      const i = g.rules.findIndex(r=>(r.was||[]).indexOf(id)>-1);
+      if(i>-1) return {sec, g, r:g.rules[i], i};
+    }
+  }
   return null;
 }
 
 function nextId(prefix){
   let max = 0;
-  BOOK.forEach(s=>(s.groups||[]).forEach(g=>g.rules.forEach(r=>{
-    const m = String(r.id).match(/^(.+)-(\d+)$/);
+  /* merged-away IDs still resolve, so they are never handed out again */
+  BOOK.forEach(s=>(s.groups||[]).forEach(g=>g.rules.forEach(r=>[r.id].concat(r.was||[]).forEach(id=>{
+    const m = String(id).match(/^(.+)-(\d+)$/);
     if(m && m[1]===prefix) max = Math.max(max, parseInt(m[2],10));
-  })));
+  }))));
   return prefix + '-' + String(max+1).padStart(2,'0');
 }
 
@@ -1616,6 +1710,7 @@ function diffBooks(before, after, markersBefore, markersAfter){
     const a = A[id].r, b = B[id].r, bits = [];
     if(a.t !== b.t) bits.push('title, now ' + q(b.t));
     if(a.b !== b.b) bits.push('rule text');
+    if((a.ex||'') !== (b.ex||'')) bits.push('example');
     if((a.f||'') !== (b.f||'')){
       const name = x => x ? ((markersAfter.find(m=>m.id===x)||{}).label || x) : 'none';
       bits.push('marker ' + name(a.f) + ' → ' + name(b.f));
@@ -2093,6 +2188,7 @@ document.addEventListener('input', e=>{
     const f = art && findRule(art.dataset.rule);
     if(f){
       if(bind === 'b') f.r.b = normalizeBody(el.value);
+      else if(bind === 'ex'){ if(el.value.trim()) f.r.ex = normalizeBody(el.value); else delete f.r.ex; }
       else if(bind === 'f'){ if(el.value) f.r.f = el.value; else delete f.r.f; }
       else f.r.t = el.value;
       markDirty();

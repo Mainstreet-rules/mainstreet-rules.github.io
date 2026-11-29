@@ -37,6 +37,13 @@ const dupes = [...new Set(ids.filter((v, i) => ids.indexOf(v) !== i))];
 check(noId === 0, ids.length + ' rules, all with ids', noId + ' rule(s) have no id');
 check(dupes.length === 0, 'no duplicate rule ids', 'duplicate rule ids: ' + dupes.join(', '));
 
+/* 2a — old IDs merged into another rule (`was`) keep resolving, so each must
+   point at exactly one rule and never shadow a live ID */
+const was = [];
+data.book.forEach(s => (s.groups || []).forEach(g => g.rules.forEach(r => (r.was || []).forEach(w => was.push(w)))));
+const badWas = [...new Set(was.filter((w, i) => ids.indexOf(w) > -1 || was.indexOf(w) !== i))];
+check(badWas.length === 0, was.length + ' merged ids resolve to one rule each', 'merged ids clash with a live id or each other: ' + badWas.join(', '));
+
 /* 2b — nothing staff-only may enter the public repo or the public page.
    This repository and the site it serves are both world-readable. */
 const leaks = [];

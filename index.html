@@ -1,3 +1,6 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mainstreet Rules</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128658;</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,9 +21,9 @@
 
     --rs:1;              /* reading scale, set by the Aa button */
     --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
-    --green:#3ddc77;
-    --green-deep:#1f8b4c;
-    --green-wash:rgba(61,220,119,.10);
+    --green:#34d399;
+    --green-deep:#059669;
+    --green-wash:rgba(16,185,129,.10);
     --amber:#e3b341;
     --red:#e5534b;
 
@@ -50,7 +53,7 @@
   a:hover{text-decoration:underline}
 
   :focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:2px}
-  ::selection{background:rgba(61,220,119,.28);color:#fff}
+  ::selection{background:rgba(16,185,129,.28);color:#fff}
 
   /* ---------- shell ---------- */
 
@@ -77,7 +80,7 @@
   .sigil{
     width:34px;height:34px;flex:none;display:grid;place-items:center;
     border:1px solid var(--green-deep);
-    background:linear-gradient(160deg,rgba(61,220,119,.18),transparent 70%);
+    background:linear-gradient(160deg,rgba(16,185,129,.18),transparent 70%);
     color:var(--green);
   }
 
@@ -147,7 +150,7 @@
 
   .bar{
     position:sticky;top:0;z-index:20;
-    display:flex;align-items:center;gap:14px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
     padding:12px var(--pad);
     background:rgba(5,7,6,.9);
     backdrop-filter:blur(10px);
@@ -266,7 +269,7 @@
   /* ---------- section page ---------- */
 
   .sec-head{padding:clamp(36px,6vw,64px) 0 30px;border-bottom:1px solid var(--line)}
-  .group{padding-top:56px;scroll-margin-top:78px}
+  .group{padding-top:56px;scroll-margin-top:var(--barH,63px)}
   .group-head{
     display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
     padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid var(--line-soft);
@@ -281,7 +284,7 @@
   .ico.h2{font-size:1em;margin-right:.45em}
   .card .ico.big{margin-top:0}
 
-  .rule{padding:30px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:86px}
+  .rule{padding:30px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:calc(var(--barH,63px) + 20px)}
   .rule:target{
     background:linear-gradient(90deg,var(--green-wash),transparent 70%);
     box-shadow:-14px 0 0 0 var(--green-wash),-16px 0 0 0 var(--green);
@@ -306,6 +309,35 @@
     font-family:var(--mono);font-size:13.5px;color:var(--green);
     background:var(--raise);padding:1px 5px;border:1px solid var(--line);
   }
+  /* optional worked example under a rule, closed until asked for */
+  .rule .ex{margin:14px 0 0;border-left:2px solid var(--green-deep);background:var(--green-wash)}
+  .rule .ex summary{
+    cursor:pointer;padding:9px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--green);list-style-position:inside;
+  }
+  .rule .ex .body{margin:0;padding:0 14px 12px;font-size:calc(15.5px * var(--rs))}
+  /* a reference to another rule, shown by name */
+  .xref{
+    font:inherit;color:var(--green);background:none;border:0;padding:0;cursor:pointer;
+    text-decoration:underline;text-decoration-color:var(--green-deep);text-underline-offset:3px;
+  }
+  .xref:hover{text-decoration-color:var(--green)}
+
+  /* section tabs: always on screen, scroll sideways on a phone */
+  .tabs{
+    order:9;flex:1 1 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+    margin:2px calc(var(--pad) * -1) -12px;padding:0 var(--pad) 10px;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+    padding:8px 13px;border:1px solid var(--line);background:var(--panel);color:var(--text-dim);
+    font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;
+  }
+  .tab:hover{border-color:var(--green-deep);color:var(--text)}
+  .tab[aria-current="page"]{border-color:var(--green);background:var(--green-wash);color:#fff}
+  .tab .ico{font-size:14px}
+  .rule .was{margin:12px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
 
   .flag{
     font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
@@ -386,7 +418,7 @@
   .h-crumb{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
   .h-title{font-weight:600;font-size:16.5px;color:#fff;margin-bottom:6px}
   .h-snip{font-size:calc(15.5px * var(--rs));line-height:1.6;color:var(--text-dim)}
-  mark{background:rgba(61,220,119,.22);color:#fff;padding:0 2px}
+  mark{background:rgba(16,185,129,.22);color:#fff;padding:0 2px}
 
   /* ---------- changelog ---------- */
 
@@ -434,7 +466,7 @@
 
   .ed-only{display:none}
   body.editing .ed-only{display:inline-flex}
-  body.editing .rule:hover{background:rgba(61,220,119,.03)}
+  body.editing .rule:hover{background:rgba(16,185,129,.03)}
 
   .rule-tools{display:none;gap:4px;flex:none}
   body.editing .rule-tools{display:flex}
@@ -644,6 +676,26 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   }
+
+  /* The section tabs in the top bar are the navigation now; the old side menu
+     (and the phone button that opened it) stay in the markup but are not shown. */
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .nav,.burger,body.nav-open .scrim{display:none!important}
+
+  /* jump to one page of the section you are in */
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .jump button{
+    display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+    padding:7px 12px;border:1px solid var(--line);background:var(--panel);color:var(--text-dim);
+    font:inherit;font-size:13px;
+  }
+  .jump button:hover{border-color:var(--green-deep);color:var(--text)}
+
+  /* phones: with no menu button, search and the text-size button share one row */
+  @media (max-width:720px){
+    .search{order:1;flex:1 1 0;min-width:0}
+    .bar-right{order:2;margin-left:0}
+  }
 </style>
 
 <div class="shell">
@@ -687,6 +739,8 @@
         <button class="btn hide" id="adminBtn">🛡️ Admin</button>
         <button class="btn hide" id="editBtn">Edit rulebook</button>
       </div>
+
+      <div class="tabs" id="tabs" role="navigation" aria-label="Sections"></div>
     </div>
 
     <div class="restore" id="restoreBar">
@@ -733,556 +787,718 @@
 <script type="application/json" id="book-data">{
  "book": [
   {
-   "id": "general",
-   "name": "General Rules",
-   "icon": "general",
-   "blurb": "To keep the server fair, fun, and balanced for everyone, all players are expected to follow these core rules at all times.",
+   "id": "conduct",
+   "alias": [
+    "general"
+   ],
+   "name": "General Conduct",
+   "icon": "conduct",
+   "emoji": "⭐",
+   "blurb": "How every player is expected to behave, in character and out.",
    "groups": [
     {
      "id": "expected",
      "name": "Expected of Everyone",
      "prefix": "GEN",
-     "rules": [
-      {
-       "id": "GEN-01",
-       "t": "Be Respectful",
-       "f": "ok",
-       "b": "\u003cp>Treat all players and staff with respect. No discrimination, hate speech, or personal attacks.\u003c/p>"
-      },
-      {
-       "id": "GEN-02",
-       "t": "Valid Interactions",
-       "f": "ok",
-       "b": "\u003cp>For an interaction to be valid, you must complete a \u003cstrong>30-second interaction\u003c/strong> and have a proper RP reasoning for said interaction.\u003c/p>"
-      }
-     ],
-     "emoji": "✅"
-    },
-    {
-     "id": "standards",
-     "name": "Roleplay Standards",
-     "prefix": "GEN",
+     "emoji": "✅",
      "rules": [
       {
        "id": "GEN-16",
-       "t": "No Going OOC — Stay in Character",
+       "t": "Stay in Character",
        "f": "warn",
-       "b": "\u003cp>You are your character from the moment you spawn in to the moment you log out. Every scene is played in character, start to finish.\u003c/p>\u003cul>\u003cli>Do not break character to talk about the server, the game, restarts, or anything happening at your desk.\u003c/li>\u003cli>Do not use OOC chat to argue, explain yourself, or talk your way out of what is happening to your character.\u003c/li>\u003cli>Going OOC to get out of a robbery, an arrest, a kidnapping, or a death is \u003cstrong>FailRP\u003c/strong>, and is treated the same as combat logging.\u003c/li>\u003cli>OOC chat is for genuine emergencies only — a bug, a crash, or a scene that has to stop.\u003c/li>\u003cli>If you believe someone is breaking a rule, play the scene out and report it afterwards. Never stop the roleplay to argue the rulebook.\u003c/li>\u003c/ul>"
-      },
-      {
-       "id": "GEN-03",
-       "t": "New Life Rule (NLR)",
-       "f": "warn",
-       "b": "\u003cp>Upon being revived by EMS or respawning, your character has no memory of the events that led to their death. You may not:\u003c/p>\u003cul>\u003cli>Return to the scene of your death for \u003cstrong>15 minutes\u003c/strong>\u003c/li>\u003cli>Seek revenge on players who killed you\u003c/li>\u003cli>Use information gained before death in the new life\u003c/li>\u003c/ul>"
-      },
-      {
-       "id": "GEN-04",
-       "t": "Value of Life (VOL)",
-       "f": "warn",
-       "b": "\u003cp>\u003cstrong>Value your life.\u003c/strong> Your character should act as though their life has value. Do not rush into gunfights recklessly or act fearless when clearly outnumbered or outgunned.\u003c/p>"
-      },
-      {
-       "id": "GEN-05",
-       "t": "No Vehicle Deathmatch (VDM)",
-       "f": "warn",
-       "b": "\u003cp>Using a vehicle as a primary weapon to run over players intentionally is prohibited unless it is a direct and reasonable escalation of an active, in-character conflict.\u003c/p>"
-      },
-      {
-       "id": "GEN-06",
-       "t": "No Random Deathmatch (RDM)",
-       "f": "warn",
-       "b": "\u003cp>You must have valid, developed in-character reasoning before harming or killing another player. Killing someone because they looked at you funny is not valid RP motivation. Follow a \u003cstrong>30-second interaction\u003c/strong> rule.\u003c/p>"
-      },
-      {
-       "id": "GEN-07",
-       "t": "No Metagaming",
-       "f": "warn",
-       "b": "\u003cp>Do not use information your character would not realistically know. This includes using Discord, streams, or OOC chat to gain in-character advantages. Your character only knows what they have personally experienced in-game. This includes using out-of-city calls.\u003c/p>"
-      },
-      {
-       "id": "GEN-08",
-       "t": "Keep RP Respectful",
-       "f": "warn",
-       "b": "\u003cp>Even in conflict RP, keep it within realistic and non-personal boundaries.\u003c/p>"
-      },
-      {
-       "id": "GEN-09",
-       "t": "Separation of IC & OOC",
-       "f": "warn",
-       "b": "\u003cp>Do not bring real-life issues into roleplay or use OOC information in character.\u003c/p>"
+       "b": "\u003cp>You are your character from the moment you spawn in to the moment you log out. Out-of-character (OOC) talk is only allowed in an approved support situation or an authorized staff sit.\u003c/p>\u003cul>\u003cli>Do not break character to talk about the server, the game, restarts or real life.\u003c/li>\u003cli>Do not go OOC to argue, explain yourself, or get out of what is happening to your character. That is scene avoidance (GEN-11).\u003c/li>\u003cli>If you think someone broke a rule, finish the scene and report it afterwards (PUN-03).\u003c/li>\u003c/ul>"
       },
       {
        "id": "GEN-10",
-       "t": "No Toxic Behavior",
+       "t": "No Trolling",
        "f": "warn",
-       "b": "\u003cp>Trolling, griefing, or intentionally ruining others’ roleplay is not allowed.\u003c/p>"
+       "b": "\u003cp>Do not troll, grief, or intentionally disrupt anyone’s roleplay.\u003c/p>"
       },
       {
-       "id": "GEN-11",
-       "t": "Combat Logging (CL)",
+       "id": "GEN-09",
+       "t": "Keep IC and OOC Separate",
        "f": "warn",
-       "b": "\u003cp>Disconnecting from the server during an active scenario, including combat, arrests, robberies, or any ongoing conflict, is strictly forbidden. Wait for the situation to fully conclude before logging off.\u003c/p>"
+       "b": "\u003cp>Do not bring real-life issues or personal OOC beef into roleplay. Conflict between characters stays realistic and never turns personal.\u003c/p>",
+       "was": [
+        "GEN-08",
+        "OOC-03"
+       ]
+      },
+      {
+       "id": "GEN-17",
+       "t": "No Voice Changers",
+       "f": "warn",
+       "b": "\u003cp>Do not use a voice changer to disguise who you are or to gain an advantage.\u003c/p>"
       }
-     ],
-     "emoji": "🟡"
+     ]
     },
     {
      "id": "zero",
      "name": "Zero Tolerance",
      "prefix": "GEN",
+     "emoji": "❌",
      "rules": [
       {
-       "id": "GEN-12",
-       "t": "No Cheating, Hacking, or Exploiting",
+       "id": "GEN-14",
+       "t": "No Harassment or Hate Speech",
        "f": "no",
-       "b": "\u003cp>Using any modifications, trainers, exploits, or third-party tools that provide an unfair advantage results in a \u003cstrong>permanent ban\u003c/strong>. Report any exploits found to staff immediately. Assisting, covering for, or defending a player who is using cheats will result in punishment.\u003c/p>\u003cp>This includes using no props, no bushes, or any similar modifications that alter in-game objects to gain an unfair advantage.\u003c/p>"
+       "b": "\u003cp>No harassment, hate speech, threats or targeted abuse of any kind, in character or out.\u003c/p>\u003cul>\u003cli>No slurs: racist, sexist, homophobic or any other. Playing a character is not an excuse.\u003c/li>\u003cli>No discrimination or personal attacks on players or staff.\u003c/li>\u003c/ul>",
+       "was": [
+        "GEN-01",
+        "OOC-05"
+       ]
       },
       {
        "id": "GEN-13",
        "t": "No Real Money Trading",
        "f": "no",
-       "b": "\u003cp>Selling, buying, or exchanging in-game items, currency, vehicles, properties, or any other in-game assets for real-life money is strictly forbidden.\u003c/p>"
-      },
-      {
-       "id": "GEN-14",
-       "t": "No Slurs or Hate Speech",
-       "f": "no",
-       "b": "\u003cp>Racist, sexist, homophobic, or any slurs are strictly prohibited in all forms (IC or OOC).\u003c/p>"
+       "b": "\u003cp>Do not buy, sell or trade in-game items, money, vehicles, properties or any other in-game asset for real money.\u003c/p>"
       },
       {
        "id": "GEN-15",
        "t": "No Promoting Other Cities",
        "f": "no",
-       "b": "\u003cp>Promoting, advertising, or recruiting for other FiveM servers anywhere on this platform — in-game, in OOC, or via direct message — will result in an immediate ban.\u003c/p>"
+       "b": "\u003cp>Promoting, advertising or recruiting for other FiveM servers, in game, in OOC or by direct message, is an \u003cstrong>immediate ban\u003c/strong>.\u003c/p>"
       }
-     ],
-     "emoji": "❌"
+     ]
     }
-   ],
-   "emoji": "⭐"
+   ]
   },
   {
-   "id": "government",
-   "name": "Government",
-   "icon": "gov",
-   "blurb": "Standards for the whitelisted departments — law enforcement, mechanics, and EMS.",
+   "id": "roleplay",
+   "name": "Roleplay Rules",
+   "icon": "roleplay",
+   "emoji": "🎭",
+   "blurb": "The core roleplay terms. Each is defined once, here, and every other section points back to it.",
+   "groups": [
+    {
+     "id": "terms",
+     "name": "Core Roleplay Terms",
+     "prefix": "RP",
+     "emoji": "📖",
+     "rules": [
+      {
+       "id": "GEN-07",
+       "t": "Metagaming",
+       "f": "warn",
+       "b": "\u003cp>Your character only knows what they have seen or heard in the city. Using anything else to gain an advantage is metagaming.\u003c/p>\u003cul>\u003cli>Discord, streams (including stream sniping) and OOC chat.\u003c/li>\u003cli>Out-of-city calls.\u003c/li>\u003cli>Anything you learned outside the scene your character was actually in.\u003c/li>\u003c/ul>",
+       "was": [
+        "OOC-04"
+       ]
+      },
+      {
+       "id": "RP-01",
+       "t": "Powergaming",
+       "f": "warn",
+       "b": "\u003cp>Do not force an outcome on another player, or do something no real person could do to win a scene.\u003c/p>\u003cul>\u003cli>Forcing actions on someone without giving them a chance to respond.\u003c/li>\u003cli>Using game mechanics in ways real life would not allow to get an advantage.\u003c/li>\u003cli>Refusing to ever let your character lose, get hurt or get caught.\u003c/li>\u003c/ul>"
+      },
+      {
+       "id": "RP-02",
+       "t": "FailRP",
+       "f": "warn",
+       "b": "\u003cp>FailRP is acting in a way no real person would in that situation.\u003c/p>\u003cul>\u003cli>Ignoring guns pointed at you (see Fear RP, GEN-04).\u003c/li>\u003cli>Acting unhurt after being shot or downed.\u003c/li>\u003cli>Going OOC to get out of a robbery, arrest, kidnapping or death (GEN-16).\u003c/li>\u003c/ul>"
+      },
+      {
+       "id": "GEN-04",
+       "t": "Value of Life and Fear RP",
+       "f": "warn",
+       "b": "\u003cp>Your character values their life. Do not rush into fights you cannot win, or act fearless when you are outnumbered or outgunned.\u003c/p>\u003cp>\u003cstrong>Fear RP:\u003c/strong> when \u003cstrong>two or more guns\u003c/strong> are on you, you must fear for your life and comply.\u003c/p>",
+       "was": [
+        "CMB-05"
+       ],
+       "ex": "\u003cp>Two people pull guns on you and tell you to get on the ground. Pulling your own gun, running, or laughing it off is FailRP. Comply, and play out the scene.\u003c/p>"
+      },
+      {
+       "id": "RP-03",
+       "t": "No Forced RP",
+       "f": "warn",
+       "b": "\u003cp>Do not force someone into a scene they cannot reasonably avoid. You cannot force someone out of a \u003cstrong>green zone (GZ)\u003c/strong> to start an interaction.\u003c/p>"
+      },
+      {
+       "id": "GEN-03",
+       "t": "New Life Rule (NLR)",
+       "f": "warn",
+       "b": "\u003cp>After a scene ends, wait \u003cstrong>10 minutes\u003c/strong> before you engage anyone from that scene again.\u003c/p>\u003cp>If your character went down in the scene (revived by EMS or respawned), they also forget it:\u003c/p>\u003cul>\u003cli>Do not return to the scene during those 10 minutes.\u003c/li>\u003cli>Do not take revenge on the people who downed you.\u003c/li>\u003cli>Do not use anything you learned in that scene.\u003c/li>\u003c/ul>",
+       "was": [
+        "CMB-04"
+       ],
+       "ex": "\u003cp>You are shot at the gas station and revived at the hospital. For 10 minutes you stay away from that gas station and the people who shot you, and you cannot describe them to anyone.\u003c/p>"
+      },
+      {
+       "id": "GEN-11",
+       "t": "Combat Logging and Scene Avoidance",
+       "f": "warn",
+       "b": "\u003cp>Never leave an active scene to escape what is happening to your character. Wait until the scene has fully ended.\u003c/p>\u003cul>\u003cli>\u003cstrong>Combat logging:\u003c/strong> disconnecting or switching characters during combat, an arrest, a robbery or any ongoing conflict.\u003c/li>\u003cli>\u003cstrong>Scene avoidance:\u003c/strong> going OOC, running into a green zone, or using any other out-of-character way to escape a scene you are part of.\u003c/li>\u003c/ul>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combat",
+   "name": "Combat and Engagement",
+   "icon": "combat",
+   "emoji": "🔫",
+   "blurb": "When you can start a fight, and how. Applies to civilians, police, gangs and everyone else.",
+   "groups": [
+    {
+     "id": "interactions",
+     "name": "Starting a Fight",
+     "prefix": "CMB",
+     "emoji": "🗣️",
+     "rules": [
+      {
+       "id": "CMB-02",
+       "t": "The 30-Second Interaction",
+       "f": "warn",
+       "b": "\u003cp>Before you shoot anyone (civilians, police, gang members, anyone) you need a \u003cstrong>30-second interaction\u003c/strong> and a valid RP reason.\u003c/p>\u003cul>\u003cli>The 30 seconds start when words are spoken. Silence, staring or following someone does not count.\u003c/li>\u003cli>You must be out of your vehicle and talking to them for the full 30 seconds.\u003c/li>\u003cli>Guns can be out, but cannot be pointed at anyone during the interaction.\u003c/li>\u003cli>“You looked at me funny” is not a valid reason.\u003c/li>\u003cli>\u003cstrong>Green zones (GZ) never count.\u003c/strong> Anything said or done inside a GZ is not an interaction. The 30 seconds only start once you are both outside it.\u003c/li>\u003cli>This applies everywhere else.\u003c/li>\u003c/ul>",
+       "was": [
+        "GEN-02",
+        "DRG-02"
+       ],
+       "ex": "\u003cp>\u003cstrong>Valid:\u003c/strong> you get out of your car, tell a rival he owes you money, argue for 30 seconds, then draw.\u003c/p>\u003cp>\u003cstrong>Not valid:\u003c/strong> you pull up, shout “you’re dead” once, and open fire.\u003c/p>"
+      },
+      {
+       "id": "CMB-06",
+       "t": "When No Interaction Is Needed",
+       "f": "ok",
+       "b": "\u003cp>These are the only exceptions to CMB-02:\u003c/p>\u003cul>\u003cli>\u003cstrong>Active KOS\u003c/strong>, between the two listed gangs only (KOS-01).\u003c/li>\u003cli>\u003cstrong>Defending your compound\u003c/strong>, after three warnings to leave (CMP-01).\u003c/li>\u003cli>\u003cstrong>A fight already in progress\u003c/strong>, once a valid interaction has started it. Allies may join only if their ally is under attack (ALC-05).\u003c/li>\u003cli>\u003cstrong>Drive-bys\u003c/strong>, only as part of an ongoing conflict (CMB-03).\u003c/li>\u003c/ul>\u003cp>Anything not listed needs a full interaction.\u003c/p>"
+      },
+      {
+       "id": "CMB-07",
+       "t": "Shooting at Police",
+       "f": "warn",
+       "b": "\u003cp>Police are owed the same \u003cstrong>30-second interaction\u003c/strong> as anyone else. You cannot open fire on an officer without a valid one (CMB-02).\u003c/p>\u003cul>\u003cli>Talking while you are both in vehicles does not count. The 30 seconds only start once you are out of your car and talking.\u003c/li>\u003cli>A pursuit, a traffic stop, or an officer simply being nearby is not an interaction on its own.\u003c/li>\u003c/ul>"
+      },
+      {
+       "id": "CMB-03",
+       "t": "Shooting From Vehicles",
+       "f": "warn",
+       "b": "\u003cp>No shooting from a vehicle unless it is part of an ongoing conflict or an active pursuit.\u003c/p>\u003cul>\u003cli>A drive-by continues a conflict that already exists. It cannot start one.\u003c/li>\u003cli>After a drive-by, do not return to the scene.\u003c/li>\u003cli>No shooting out of bulletproof (BP) vehicles.\u003c/li>\u003c/ul>"
+      }
+     ]
+    },
+    {
+     "id": "violence",
+     "name": "Unjustified Violence",
+     "prefix": "CMB",
+     "emoji": "⚠️",
+     "rules": [
+      {
+       "id": "GEN-06",
+       "t": "No Random Deathmatch (RDM)",
+       "f": "warn",
+       "b": "\u003cp>RDM is hurting or killing someone without a valid interaction and a developed RP reason.\u003c/p>\u003cul>\u003cli>No attacking anyone without a completed 30-second interaction (CMB-02).\u003c/li>\u003cli>No revenge killing. Coming back for the people who killed you breaks NLR (GEN-03).\u003c/li>\u003cli>Shooting during a robbery before giving clear demands is RDM (ROB-01).\u003c/li>\u003c/ul>"
+      },
+      {
+       "id": "GEN-05",
+       "t": "No Vehicle Deathmatch (VDM)",
+       "f": "warn",
+       "b": "\u003cp>Do not use a vehicle as a weapon to run people over, unless it is a direct, reasonable escalation of an active conflict you are already part of.\u003c/p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "police",
+   "alias": [
+    "government"
+   ],
+   "name": "Police and EMS",
+   "icon": "police",
+   "emoji": "🚓",
+   "blurb": "How police and EMS do their jobs, and how everyone else treats them. Includes the hospital and the mechanic shop.",
    "groups": [
     {
      "id": "police",
-     "name": "Police Department / Sheriff",
+     "name": "Police and Sheriff",
      "prefix": "PD",
+     "emoji": "👮",
      "rules": [
       {
-       "id": "PD-01",
-       "t": "Respect",
-       "b": "\u003cp>Treat all civilians, EMS, Fire, and LEOs with respect.\u003c/p>"
+       "id": "PD-09",
+       "t": "No Robbing or Killing Without Cause",
+       "f": "no",
+       "b": "\u003cp>Police may not rob civilians, or kill anyone, without a valid reason.\u003c/p>\u003cul>\u003cli>Seizing evidence or illegal items during a lawful search (PD-05) is not robbery. Keeping money or items for yourself is.\u003c/li>\u003cli>Deadly force is only for real threats to life (PD-02).\u003c/li>\u003c/ul>"
+      },
+      {
+       "id": "PD-06",
+       "t": "No Abuse of Authority",
+       "f": "warn",
+       "b": "\u003cp>Do not use your badge or panel powers to win RP. Police exist to create fair scenes for everyone, not to shut them down.\u003c/p>\u003cul>\u003cli>No stops, searches or arrests without a valid reason (PD-03, PD-05, PD-07).\u003c/li>\u003c/ul>"
       },
       {
        "id": "PD-02",
        "t": "Use of Force",
+       "f": "warn",
        "b": "\u003cp>Use the minimum force necessary. Deadly force is a last resort.\u003c/p>"
       },
       {
        "id": "PD-03",
        "t": "Traffic Stops",
-       "b": "\u003cp>Explain the reason for the stop and follow proper procedures. The traffic stop needs to be valid.\u003c/p>"
+       "f": "warn",
+       "b": "\u003cp>Every stop needs a valid reason. Tell the driver why they were stopped and follow proper procedure.\u003c/p>"
+      },
+      {
+       "id": "PD-05",
+       "t": "Searches",
+       "f": "warn",
+       "b": "\u003cp>Have a valid RP reason before searching a person or vehicle. Not liking someone is not a reason.\u003c/p>"
+      },
+      {
+       "id": "PD-07",
+       "t": "Evidence and Arrests",
+       "f": "warn",
+       "b": "\u003cp>You must have evidence, or have seen the crime happen, before making an arrest. Collect evidence before bringing major charges.\u003c/p>"
       },
       {
        "id": "PD-04",
        "t": "Pursuits",
-       "b": "\u003cp>Only pursue when the suspect poses a danger or has committed a serious crime. Call for backup early.\u003c/p>"
+       "f": "warn",
+       "b": "\u003cp>Only pursue when the suspect is a danger to others or has committed a serious crime. Call for backup early.\u003c/p>"
       },
       {
-       "id": "PD-05",
-       "t": "Search and Seizure",
-       "b": "\u003cp>Have a valid RP reason before searching a person or vehicle. Seeing someone you dislike is not a valid reason.\u003c/p>"
-      },
-      {
-       "id": "PD-06",
-       "t": "Fair Roleplay",
-       "b": "\u003cp>Don’t abuse panel powers to win RP. Create fun scenes for everyone.\u003c/p>"
-      },
-      {
-       "id": "PD-07",
-       "t": "Evidence",
-       "b": "\u003cp>Collect evidence when applicable before making major charges. Evidence or watching the crime occur is a \u003cstrong>MUST\u003c/strong> before making an arrest.\u003c/p>"
-      },
-      {
-       "id": "PD-08",
-       "t": "Corruption",
-       "b": "\u003cp>Corruption must be approved by the Illegal Division and the Government Division.\u003c/p>"
+       "id": "PD-01",
+       "t": "Respect",
+       "f": "ok",
+       "b": "\u003cp>Treat civilians, EMS, Fire and fellow officers with respect.\u003c/p>"
       }
-     ],
-     "emoji": "👮"
+     ]
+    },
+    {
+     "id": "ems",
+     "name": "EMS",
+     "prefix": "EMS",
+     "emoji": "🚑",
+     "rules": [
+      {
+       "id": "EMS-03",
+       "t": "EMS Are Not Targets",
+       "f": "no",
+       "b": "\u003cp>Never intentionally harm, shoot, kidnap, rob or kill EMS while they are on duty.\u003c/p>\u003cul>\u003cli>This covers EMS doing their job: treating patients, driving to a call, or working at the hospital.\u003c/li>\u003cli>An EMS worker who takes part in a crime or a fight loses this protection for that scene.\u003c/li>\u003c/ul>"
+      },
+      {
+       "id": "EMS-04",
+       "t": "Do Not Interfere With Treatment",
+       "f": "warn",
+       "b": "\u003cp>While EMS are treating someone, let them work.\u003c/p>\u003cul>\u003cli>Do not block EMS, or drag or carry the patient away from them.\u003c/li>\u003cli>Do not start or continue a fight at the treatment scene.\u003c/li>\u003cli>A revived patient is still under NLR (GEN-03). Treatment does not restart the scene.\u003c/li>\u003c/ul>"
+      },
+      {
+       "id": "EMS-01",
+       "t": "Hospital Loitering",
+       "f": "warn",
+       "b": "\u003cp>The hospital is not a meet-up spot. Do not stay in or around it for more than \u003cstrong>5 minutes\u003c/strong> without RP with EMS.\u003c/p>"
+      },
+      {
+       "id": "EMS-02",
+       "t": "No Stealing EMS Vehicles",
+       "f": "warn",
+       "b": "\u003cp>Stealing EMS vehicles is not allowed.\u003c/p>"
+      }
+     ]
     },
     {
      "id": "mechanic",
-     "name": "Mechanic",
+     "name": "Mechanic Shop",
      "prefix": "MECH",
+     "emoji": "🔧",
      "rules": [
       {
        "id": "MECH-01",
-       "t": "Stealing Cars",
+       "t": "No Stealing Cars at the Shop",
        "f": "warn",
-       "b": "\u003cp>Stealing cars within the mechanic shop is not permitted.\u003c/p>"
+       "b": "\u003cp>Stealing cars inside the mechanic shop is not allowed.\u003c/p>"
       },
       {
        "id": "MECH-02",
        "t": "Loitering",
        "f": "warn",
-       "b": "\u003cp>You should not be in the mechanic shop harassing mechanics or horseplaying. If you are not getting your car worked on, you must leave unless you are permitted to do so by a mechanic.\u003c/p>"
+       "b": "\u003cp>Do not hang around the mechanic shop harassing mechanics or messing about. If your car is not being worked on, leave, unless a mechanic says you can stay.\u003c/p>"
       }
-     ],
-     "emoji": "🔧"
-    },
-    {
-     "id": "ems",
-     "name": "Emergency Medical Services (EMS)",
-     "prefix": "EMS",
-     "rules": [
-      {
-       "id": "EMS-01",
-       "t": "Loitering",
-       "f": "warn",
-       "b": "\u003cp>The hospital is not a meet-up spot. You should not be within or outside the hospital for more than \u003cstrong>5 minutes\u003c/strong> without a valid RP with EMS.\u003c/p>"
-      },
-      {
-       "id": "EMS-02",
-       "t": "Stealing Cars",
-       "f": "warn",
-       "b": "\u003cp>Stealing EMS vehicles is not permitted.\u003c/p>"
-      }
-     ],
-     "emoji": "🚑"
+     ]
     }
-   ],
-   "emoji": "🏛️"
+   ]
   },
   {
-   "id": "illegal",
-   "name": "Illegal",
-   "icon": "illegal",
-   "blurb": "Gangs, freelancers, and every rule the criminal side of the city runs on. Gang leadership is responsible for ensuring all members understand and follow these rules.",
+   "id": "criminal",
+   "alias": [
+    "illegal"
+   ],
+   "name": "Criminal Activity",
+   "icon": "criminal",
+   "emoji": "💰",
+   "blurb": "Robberies, kidnapping, hostages, drugs and freelancers. Gang rules are in Gangs and Territories.",
    "groups": [
     {
-     "id": "conduct",
-     "name": "Conduct & Standards",
-     "emoji": "🎭",
-     "prefix": "OOC",
+     "id": "robbery",
+     "name": "Robberies",
+     "prefix": "ROB",
+     "emoji": "💰",
      "rules": [
       {
-       "id": "OOC-01",
-       "t": "Gang Leader Responsibilities",
-       "b": "\u003cp>Gang leaders are responsible for the conduct of their members. Repeated rule violations by gang members reflect on the gang’s standing and may affect gang privileges.\u003c/p>"
-      },
-      {
-       "id": "OOC-02",
-       "t": "Disputing Illegal Division Rulings",
-       "b": "\u003cp>Disputes with Illegal Division rulings must be escalated through the official appeals process, not argued in public chats, game voice, or other player-facing channels.\u003c/p>"
-      },
-      {
-       "id": "OOC-03",
-       "t": "Out-of-Character Beef Stays Outside of RP",
+       "id": "ROB-01",
+       "t": "Robberies and Demands",
        "f": "warn",
-       "b": "\u003cp>All criminal RP must stay IC (in-character) at all times. Personal OOC (out-of-character) beef between players may not be carried into IC situations.\u003c/p>"
+       "b": "\u003cp>Every robbery needs a valid RP reason: a prior interaction, a story, or an IC motive. You cannot rob someone just because they are nearby.\u003c/p>\u003cul>\u003cli>Give a \u003cstrong>clear verbal demand\u003c/strong> first (“hands up, empty your pockets”). Shooting before demands is RDM (GEN-06).\u003c/li>\u003cli>A robbery still needs a 30-second interaction (CMB-02).\u003c/li>\u003c/ul>",
+       "was": [
+        "ROB-03"
+       ]
       },
       {
-       "id": "OOC-04",
-       "t": "Metagaming",
+       "id": "ROB-04",
+       "t": "Repeat Targeting",
        "f": "no",
-       "b": "\u003cp>\u003cstrong>Metagaming\u003c/strong> (using OOC information IC) is a serious violation. This includes using Discord DMs, stream-sniping, or outside knowledge to gain IC advantage.\u003c/p>"
-      },
-      {
-       "id": "OOC-05",
-       "t": "Hate Speech",
-       "f": "no",
-       "b": "\u003cp>Racism, homophobia, or real-world hate speech — even in character — is not permitted under any circumstances.\u003c/p>"
+       "b": "\u003cp>Do not rob the same player more than once every \u003cstrong>2 hours\u003c/strong>. Repeatedly targeting one person is harassment.\u003c/p>"
       }
      ]
     },
     {
-     "id": "combat",
-     "name": "Combat & Engagement",
-     "emoji": "🔫",
-     "prefix": "CMB",
+     "id": "kidnap",
+     "name": "Kidnapping and Hostages",
+     "prefix": "ROB",
+     "emoji": "🪢",
      "rules": [
       {
+       "id": "ROB-02",
+       "t": "Kidnapping",
+       "f": "warn",
+       "b": "\u003cp>Kidnapping needs a strong IC reason.\u003c/p>\u003cul>\u003cli>You need at least \u003cstrong>2 more people\u003c/strong> than the group you are kidnapping. To take 3 people, you need 5.\u003c/li>\u003cli>If the kidnapping will last more than \u003cstrong>10 minutes\u003c/strong>, get admin approval first.\u003c/li>\u003c/ul>"
+      },
+      {
+       "id": "ROB-05",
+       "t": "Hostages",
+       "f": "warn",
+       "b": "\u003cp>Hostages must be real, and the scene must be fair.\u003c/p>\u003cul>\u003cli>No fake hostages. A friend, gang member or ally cannot be your hostage.\u003c/li>\u003cli>Taking a hostage follows the kidnapping rules (ROB-02).\u003c/li>\u003cli>A hostage follows Fear RP (GEN-04) and must comply.\u003c/li>\u003c/ul>"
+      }
+     ]
+    },
+    {
+     "id": "drugs",
+     "name": "Drugs and Informants",
+     "prefix": "DRG",
+     "emoji": "🌿",
+     "rules": [
+      {
+       "id": "DRG-01",
+       "t": "Drug Locations Are Not Safe Zones",
+       "f": "ok",
+       "b": "\u003cp>Drug locations (weed, lean, etc.) are not safe zones. Robbing, taxing and interactions are allowed in and around them, with a 30-second interaction (CMB-02). Do not AFK at them.\u003c/p>"
+      },
+      {
+       "id": "CLE-02",
+       "t": "Police Informants",
+       "f": "warn",
+       "b": "\u003cp>Informant RP (feeding information to the police) must be approved IC through a storyline thread. Claiming someone is an informant does not justify OOC actions.\u003c/p>"
+      }
+     ]
+    },
+    {
+     "id": "freelance",
+     "name": "Freelancers",
+     "prefix": "FRE",
+     "emoji": "🧢",
+     "rules": [
+      {
+       "id": "FRE-01",
+       "t": "Freelancers Follow the Same Rules",
+       "f": "ok",
+       "b": "\u003cp>Players doing crime without a registered gang are freelancers, and every rule in this rulebook still applies to them.\u003c/p>"
+      },
+      {
+       "id": "FRE-02",
+       "t": "Freelancer Limits",
+       "f": "warn",
+       "b": "\u003cp>Freelancers may not claim territory, run drug networks bigger than a small personal scale, or pull organized heists of 3 or more people without joining up with a registered gang.\u003c/p>"
+      },
+      {
+       "id": "FRE-03",
+       "t": "Working in Gang Territory",
+       "f": "warn",
+       "b": "\u003cp>A freelancer working in a gang’s territory must pay tribute (IC), get permission, or be ready for IC consequences from that gang.\u003c/p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gangs",
+   "name": "Gangs and Territories",
+   "icon": "gangs",
+   "emoji": "😈",
+   "blurb": "Gang wars, alliances, KOS and NCO orders, and compounds. Gang leadership makes sure every member knows these rules.",
+   "groups": [
+    {
+     "id": "standards",
+     "name": "Gang Standards",
+     "prefix": "GNG",
+     "emoji": "🎭",
+     "rules": [
+      {
+       "id": "OOC-01",
+       "t": "Leadership Is Responsible",
+       "f": "ok",
+       "b": "\u003cp>Gang leaders are responsible for their members. Repeated violations by members count against the gang and can cost it privileges or lead to a strike (STR-02).\u003c/p>"
+      },
+      {
        "id": "CMB-01",
-       "t": "Gang War Initiation",
-       "b": "\u003cp>Gang wars and open conflict must be initiated through IC escalation — a formal declaration, an IC provocation, or documented prior beef. Cold-initiating warfare without RP buildup is not allowed.\u003c/p>"
-      },
-      {
-       "id": "CMB-02",
-       "t": "Interactions",
-       "b": "\u003cp>Interactions must consist of:\u003c/p>\u003cul>\u003cli>Must be outside of a car to start an interaction. This means you must be out of the car speaking with the other person for 30 seconds before shooting. (Unless it’s a drive-by.)\u003c/li>\u003cli>\u003cstrong>30-second interaction.\u003c/strong> You must have a conversation with another person before shooting.\u003c/li>\u003cli>Guns can be out during the 30-second interaction, however guns cannot be pointed at someone.\u003c/li>\u003cli>Must be a valid RP reason. You cannot start an interaction by saying “You looked at me funny”.\u003c/li>\u003cli>Interactions with the same people must have at least \u003cstrong>15 minutes\u003c/strong> between each interaction.\u003c/li>\u003c/ul>"
-      },
-      {
-       "id": "CMB-03",
-       "t": "Combat From Vehicles",
-       "b": "\u003cp>No shooting from inside a vehicle without prior RP justification or during an active, declared pursuit/conflict.\u003c/p>\u003cp>Drive-bys must be part of an ongoing conflict, not a surprise initiation. On a drive-by you cannot return to a scene; it must be a genuine drive-by.\u003c/p>\u003cp>Shooting out of BP vehicles is prohibited.\u003c/p>"
-      },
-      {
-       "id": "CMB-04",
-       "t": "New Life Rule",
+       "t": "Starting a Gang War",
        "f": "warn",
-       "b": "\u003cp>After being downed or killed, a \u003cstrong>New Life Rule (NLR)\u003c/strong> applies: you forget the events leading to your death and may not return to the same scene for \u003cstrong>15 minutes\u003c/strong>.\u003c/p>"
-      },
-      {
-       "id": "CMB-05",
-       "t": "Value Your Life (VOL)",
-       "f": "warn",
-       "b": "\u003cp>\u003cstrong>Value your life.\u003c/strong> Your character should act as though their life has value. Do not rush into gunfights recklessly or act fearless when clearly outnumbered or outgunned.\u003c/p>"
+       "b": "\u003cp>A gang war must grow out of IC escalation: a formal declaration, an IC provocation, or documented prior beef. Starting a war with no RP buildup is not allowed.\u003c/p>"
       },
       {
        "id": "BAI-01",
-       "t": "Gang & PD Baiting",
-       "b": "\u003cul>\u003cli>Gang baiting and PD baiting may result in a \u003cstrong>gang strike\u003c/strong>.\u003c/li>\u003cli>Do not loiter outside compounds, antagonize members or officers, or force unwanted scenes.\u003c/li>\u003cli>Context will be reviewed by Illegal Team.\u003c/li>\u003c/ul>",
-       "f": "warn"
+       "t": "Gang and PD Baiting",
+       "f": "warn",
+       "b": "\u003cp>Do not loiter outside compounds, antagonize gang members or officers, or force unwanted scenes. Baiting can lead to a gang strike, and the Illegal Team reviews the context.\u003c/p>"
       }
      ]
     },
     {
      "id": "alliances",
      "name": "Alliances",
-     "emoji": "🤝",
      "prefix": "ALC",
+     "emoji": "🤝",
      "rules": [
       {
        "id": "ALC-01",
        "t": "One Ally Rule",
-       "b": "\u003cp>Each gang may have \u003cstrong>ONE official ally\u003c/strong>.\u003c/p>\u003cul>\u003cli>Gangs cannot create extra factions, chapters, sectors, or panels to bypass the One Ally Rule.\u003c/li>\u003cli>Alliances cannot be used as unofficial extensions of your gang.\u003c/li>\u003c/ul>",
-       "f": "warn"
+       "f": "warn",
+       "b": "\u003cp>Each gang may have \u003cstrong>one\u003c/strong> official ally. No extra factions, chapters, sectors or panels to get around this, and an alliance is never an unofficial extension of your gang.\u003c/p>"
       },
       {
        "id": "ALC-03",
        "t": "What an Alliance Is For",
-       "b": "\u003cul>\u003cli>Alliances are meant to build the illegal economy and create RP.\u003c/li>\u003cli>Work together through trading, production, resources, and business.\u003c/li>\u003cli>Alliances are \u003cstrong>NOT\u003c/strong> an extension of your gang.\u003c/li>\u003cli>Do not use alliances to bully, target, or overpower other gangs.\u003c/li>\u003c/ul>"
+       "f": "ok",
+       "b": "\u003cp>Alliances build the illegal economy and create RP through trading, production, resources and business. Do not use them to bully, target or overpower other gangs.\u003c/p>"
       },
       {
        "id": "ALL-01",
        "t": "Alliance Balance",
-       "b": "\u003cp>Alliances that result in a single faction controlling more than \u003cstrong>50% of criminal activity or territory\u003c/strong> will be reviewed and may be broken up by the Illegal Team to preserve server balance.\u003c/p>"
-      },
-      {
-       "id": "ALL-04",
-       "t": "Gang Rivalries",
-       "b": "\u003cp>Rivalries should produce engaging RP storylines, not constant zerging or griefing loops. The goal is compelling conflict, not one side being unable to play.\u003c/p>"
+       "f": "warn",
+       "b": "\u003cp>If an alliance gives one side more than \u003cstrong>50%\u003c/strong> of criminal activity or territory, the Illegal Team may review it and break it up.\u003c/p>"
       },
       {
        "id": "ALC-05",
-       "t": "Combined & Active Scenes",
-       "b": "\u003cul>\u003cli>Allied gangs may participate in combined scenes when appropriate.\u003c/li>\u003cli>Numbers must remain fair and balanced.\u003c/li>\u003cli>Allies may intervene if their alliance is actively under attack.\u003c/li>\u003cli>All normal interaction and server rules still apply.\u003c/li>\u003cli>Once a scene is over, it is over — allies cannot arrive afterward to restart or continue the conflict.\u003c/li>\u003c/ul>"
+       "t": "Combined and Active Scenes",
+       "f": "warn",
+       "b": "\u003cp>Allies may join a scene together when it makes sense, as long as numbers stay fair.\u003c/p>\u003cul>\u003cli>Allies may step in if their ally is actively under attack.\u003c/li>\u003cli>Once a scene is over, it is over. Allies cannot show up afterwards to restart it.\u003c/li>\u003cli>All normal interaction and server rules still apply.\u003c/li>\u003c/ul>"
       },
       {
        "id": "ALC-07",
-       "t": "Alliances During an Active KOS",
-       "b": "\u003cul>\u003cli>A KOS applies \u003cstrong>ONLY\u003c/strong> to the two gangs officially listed.\u003c/li>\u003cli>Your ally does \u003cstrong>NOT\u003c/strong> inherit your KOS.\u003c/li>\u003cli>Allies must follow normal interaction requirements.\u003c/li>\u003cli>Allies may assist during an active KOS scene involving their alliance.\u003c/li>\u003cli>Allies cannot independently hunt, target, or attack the opposing KOS gang without proper interaction.\u003c/li>\u003c/ul>",
-       "f": "warn"
+       "t": "Allies During a KOS",
+       "f": "warn",
+       "b": "\u003cp>A KOS covers only the two gangs listed on it. Your ally does not inherit it.\u003c/p>\u003cul>\u003cli>Allies may help in an active KOS scene involving their ally.\u003c/li>\u003cli>Allies cannot hunt or attack the other KOS gang on their own without a proper interaction (CMB-02).\u003c/li>\u003c/ul>"
       },
       {
        "id": "ALC-09",
-       "t": "Alliances During an Active NCO",
-       "b": "\u003cul>\u003cli>Alliances cannot be used to bypass an NCO.\u003c/li>\u003cli>Allies cannot bait, antagonize, threaten, follow, or target the opposing gang on your behalf.\u003c/li>\u003cli>Allies cannot intentionally create scenes to work around an NCO.\u003c/li>\u003c/ul>",
-       "f": "no"
+       "t": "Allies During an NCO",
+       "f": "no",
+       "b": "\u003cp>Alliances cannot be used to get around an NCO. Allies cannot bait, antagonize, threaten, follow or target the other gang for you, or set up scenes to work around it.\u003c/p>"
       }
      ]
     },
     {
      "id": "orders",
-     "name": "KOS & NCO Orders",
-     "emoji": "💀",
+     "name": "KOS and NCO Orders",
      "prefix": "KOS",
+     "emoji": "💀",
      "rules": [
       {
        "id": "KOS-01",
        "t": "What a KOS Is",
-       "b": "\u003cp>A KOS removes the normal \u003cstrong>30-second interaction\u003c/strong> requirement between two approved gangs.\u003c/p>"
+       "f": "ok",
+       "b": "\u003cp>A Kill on Sight (KOS) order removes the 30-second interaction requirement between two approved gangs, and only those two.\u003c/p>"
       },
       {
        "id": "KOS-02",
-       "t": "Approval",
-       "b": "\u003cul>\u003cli>Both gang bosses must agree.\u003c/li>\u003cli>Illegal Management must approve it.\u003c/li>\u003c/ul>"
+       "t": "KOS and NCO Approval",
+       "f": "warn",
+       "b": "\u003cp>KOS and NCO orders are never self-issued.\u003c/p>\u003cul>\u003cli>A KOS needs both gang bosses to agree, and Illegal Management to approve it.\u003c/li>\u003cli>Every NCO needs Illegal Management approval. A one-sided NCO request also needs valid evidence.\u003c/li>\u003c/ul>",
+       "was": [
+        "NCO-03"
+       ]
       },
       {
        "id": "KOS-04",
        "t": "KOS Duration",
-       "b": "\u003cp>\u003cstrong>24–48 hours.\u003c/strong>\u003c/p>"
+       "f": "ok",
+       "b": "\u003cp>A KOS lasts \u003cstrong>24 to 48 hours\u003c/strong>.\u003c/p>"
       },
       {
        "id": "KOS-06",
        "t": "Everything Else Still Applies",
-       "b": "\u003cp>All other MSRP rules still apply during an active KOS.\u003c/p>",
-       "f": "warn"
+       "f": "warn",
+       "b": "\u003cp>Every other rule still applies during an active KOS.\u003c/p>"
       },
       {
        "id": "NCO-01",
        "t": "What an NCO Is",
-       "b": "\u003cp>An NCO means \u003cstrong>no in-city interaction\u003c/strong> between the listed gangs.\u003c/p>"
-      },
-      {
-       "id": "NCO-07",
-       "t": "What No Contact Means",
-       "b": "\u003cp>Do not approach, antagonize, follow, target, or use others to bypass it.\u003c/p>",
-       "f": "warn"
+       "f": "warn",
+       "b": "\u003cp>A No Contact Order (NCO) means no in-city interaction between the listed gangs. Do not approach, antagonize, follow or target them, and do not use others to get around it.\u003c/p>",
+       "was": [
+        "NCO-07"
+       ]
       },
       {
        "id": "NCO-08",
        "t": "NCO Duration",
-       "b": "\u003cp>\u003cstrong>48 hours – 1 week.\u003c/strong>\u003c/p>"
-      },
-      {
-       "id": "NCO-03",
-       "t": "One-Sided Requests",
-       "b": "\u003cp>One-sided NCO requests require valid evidence and management approval.\u003c/p>"
+       "f": "ok",
+       "b": "\u003cp>An NCO lasts \u003cstrong>48 hours to 1 week\u003c/strong>.\u003c/p>"
       },
       {
        "id": "NCO-10",
-       "t": "Violations",
-       "b": "\u003cp>Violations may result in gang strikes or further action.\u003c/p>",
-       "f": "no"
-      }
-     ]
-    },
-    {
-     "id": "operations",
-     "name": "Crime & Operations",
-     "emoji": "💰",
-     "prefix": "ROB",
-     "rules": [
-      {
-       "id": "ROB-01",
-       "t": "Interactions",
-       "b": "\u003cp>All robberies require a valid roleplay reason. You cannot rob someone simply because they exist near you. There must be prior interaction, narrative context, or IC justification.\u003c/p>"
-      },
-      {
-       "id": "ROB-02",
-       "t": "Kidnapping",
-       "b": "\u003cp>Kidnapping another player requires a strong IC reason, consent from an admin if the scene will last more than \u003cstrong>10 minutes\u003c/strong>, and there must be at least 2 more people than the other party. For example, to kidnap 3 people you must have at least 5 allies.\u003c/p>"
-      },
-      {
-       "id": "ROB-03",
-       "t": "Random Deathmatch (RDM)",
-       "f": "warn",
-       "b": "\u003cp>Players must give a clear verbal demand before initiating a robbery. Shooting without demands is considered RDM (random deathmatch).\u003c/p>"
-      },
-      {
-       "id": "ROB-04",
-       "t": "Repeated Targeting",
+       "t": "Breaking an NCO",
        "f": "no",
-       "b": "\u003cp>You may not rob the same player more than once every \u003cstrong>2 hours\u003c/strong>. Repeated targeting of the same individual is considered harassment.\u003c/p>"
-      },
-      {
-       "id": "FRE-01",
-       "t": "Freelancer Rules",
-       "b": "\u003cp>Players who engage in criminal activity without a registered gang are considered freelance criminals and are still bound by all criminal RP rules in this document.\u003c/p>"
-      },
-      {
-       "id": "FRE-02",
-       "t": "Freelancer Restrictions",
-       "b": "\u003cp>Freelancers may not claim territory, operate drug networks above a small personal scale, or commit organized heists of 3+ people without aligning with a registered gang.\u003c/p>"
-      },
-      {
-       "id": "FRE-03",
-       "t": "Operating in Gang Territory",
-       "b": "\u003cp>Freelancers operating in a gang’s claimed territory must either pay tribute (IC), seek permission, or be prepared for IC consequences from that gang.\u003c/p>"
-      },
-      {
-       "id": "DRG-01",
-       "t": "Drug Locations Are NOT Safe Zones",
-       "b": "\u003cp>Drug locations (weed, lean, etc.) are not safe zones and should not be AFK’d at. Robbing, taxing, and interactions are allowed inside and around drug locations, following the \u003cstrong>30-second interaction\u003c/strong> rule.\u003c/p>"
-      },
-      {
-       "id": "DRG-02",
-       "t": "Interactions at the Drug Location",
-       "b": "\u003cp>Interactions at drug locations should follow the same rules as any interaction. Interactions should last at least \u003cstrong>30 seconds\u003c/strong> to be valid RP.\u003c/p>"
-      },
-      {
-       "id": "CLE-01",
-       "t": "Corrupt Law RP",
-       "b": "\u003cp>Corrupt law enforcement roleplay is permitted but must be approved and monitored by both the Illegal Team and the LEO division. A player cannot roleplay as corrupt without applying through the correct channels.\u003c/p>"
-      },
-      {
-       "id": "CLE-02",
-       "t": "Police Informant RP",
-       "b": "\u003cp>Informant RP (a gang member feeding intel to law enforcement) must be approved IC via a storyline thread. Random informant claims as a justification for OOC actions are not valid.\u003c/p>"
-      },
-      {
-       "id": "CLE-03",
-       "t": "Unauthorized Corruption",
-       "f": "no",
-       "b": "\u003cp>Any LEO found accepting bribes or leaking IC police information outside of approved corrupt RP will face division-level punishment, not just server punishment.\u003c/p>"
+       "b": "\u003cp>Breaking an NCO can lead to a gang strike (STR-02) or further action.\u003c/p>"
       }
      ]
     },
     {
      "id": "compounds",
-     "name": "Compounds & Territory",
-     "emoji": "🏚️",
+     "name": "Compounds and Territory",
      "prefix": "CMP",
+     "emoji": "🏚️",
      "rules": [
       {
        "id": "CMP-01",
        "t": "Three Warnings Before Shooting",
-       "b": "\u003cp>There must be \u003cstrong>3 warnings to leave\u003c/strong> before shooting on a compound. Keep in mind the reverse.\u003c/p>\u003cp>If someone is actively trying to leave a compound after being warned, this rule is void.\u003c/p>",
-       "f": "warn"
+       "f": "warn",
+       "b": "\u003cp>A gang may only shoot someone on its own compound after telling them to leave \u003cstrong>three times\u003c/strong>. This works both ways: it protects you on someone else’s compound, too.\u003c/p>\u003cul>\u003cli>If the person is actually leaving, you cannot shoot them.\u003c/li>\u003c/ul>",
+       "ex": "\u003cp>Someone walks onto your compound. You tell them to leave, three separate times. They stay and draw a weapon, so you may now shoot. If they had turned and walked out after the third warning, you could not.\u003c/p>"
       },
       {
        "id": "CMP-05",
-       "t": "No Shooting on Compound",
-       "b": "\u003cp>No shooting on active gang compounds.\u003c/p>",
-       "f": "warn"
+       "t": "No Starting Fights on a Compound",
+       "f": "warn",
+       "b": "\u003cp>Compounds are reverse-RDM. Do not start an interaction that leads to shooting on a compound, and do not shoot onto an active gang compound. The only shooting allowed there is the owners after three warnings (CMP-01).\u003c/p>",
+       "was": [
+        "CMP-04"
+       ]
       },
       {
        "id": "CMP-03",
        "t": "No Running Into Compounds",
-       "b": "\u003cp>No running into compounds during an active scene.\u003c/p>",
-       "f": "warn"
+       "f": "warn",
+       "b": "\u003cp>Do not run into a compound during an active scene.\u003c/p>"
       },
       {
        "id": "CMP-02",
-       "t": "Selling Drugs Within a Compound",
+       "t": "No Drug Selling in a Compound",
        "f": "warn",
-       "b": "\u003cp>Selling within a compound is not permitted. This allows RP with other gangs and law enforcement.\u003c/p>"
+       "b": "\u003cp>Do not sell drugs inside a compound. Selling out in the city creates RP with other gangs and the police.\u003c/p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exploits",
+   "name": "Exploits and Cheating",
+   "icon": "exploits",
+   "emoji": "🛡️",
+   "blurb": "Cheats, mods, bugs and anything else that gives you an advantage the server did not intend.",
+   "groups": [
+    {
+     "id": "cheating",
+     "name": "Cheating and Exploits",
+     "prefix": "EXP",
+     "emoji": "🛡️",
+     "rules": [
+      {
+       "id": "GEN-12",
+       "t": "No Cheating",
+       "f": "no",
+       "b": "\u003cp>No cheats, mod menus, trainers or third-party tools that give you an advantage. This is a \u003cstrong>permanent ban\u003c/strong>.\u003c/p>\u003cp>Helping, covering for or defending a cheater is also punished.\u003c/p>"
       },
       {
-       "id": "CMP-04",
-       "t": "Compound Interactions",
+       "id": "EXP-01",
+       "t": "Banned Advantages",
+       "f": "no",
+       "b": "\u003cp>An unfair advantage is anything that lets you see, move or act in a way the server did not intend. This includes:\u003c/p>\u003cul>\u003cli>Mods that remove or change game objects (no props, no bushes, or similar).\u003c/li>\u003cli>Duplicating items, money or vehicles.\u003c/li>\u003cli>Knowingly using a bug, glitch or broken mechanic to gain anything.\u003c/li>\u003c/ul>"
+      },
+      {
+       "id": "EXP-02",
+       "t": "Report Exploits",
        "f": "warn",
-       "b": "\u003cp>Compounds are reverse-RDM. Interactions leading to shooting should not be done within compounds.\u003c/p>"
+       "b": "\u003cp>If you find a bug or exploit that gives an advantage, \u003cstrong>report it to staff\u003c/strong> right away and stop using it. Using it or passing it on instead of reporting it counts as exploiting.\u003c/p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enforcement",
+   "name": "Punishments and Appeals",
+   "icon": "enforcement",
+   "emoji": "⚖️",
+   "blurb": "How staff decide punishments, how to report a rule break, and how to appeal.",
+   "groups": [
+    {
+     "id": "punishments",
+     "name": "How Enforcement Works",
+     "prefix": "PUN",
+     "emoji": "⚖️",
+     "rules": [
+      {
+       "id": "PUN-01",
+       "t": "Punishment Levels",
+       "f": "ok",
+       "b": "\u003cp>Staff choose a punishment based on what happened. The usual steps are:\u003c/p>\u003cul>\u003cli>\u003cstrong>Warning\u003c/strong>: a first or minor break.\u003c/li>\u003cli>\u003cstrong>Kick\u003c/strong>: removed from the server to reset a situation.\u003c/li>\u003cli>\u003cstrong>Temporary ban\u003c/strong>: serious or repeated breaks.\u003c/li>\u003cli>\u003cstrong>Permanent ban\u003c/strong>: the most serious breaks, including cheating (GEN-12).\u003c/li>\u003c/ul>"
+      },
+      {
+       "id": "PUN-02",
+       "t": "What Staff Consider",
+       "f": "ok",
+       "b": "\u003cp>No two cases are the same, so punishments are not fixed. Staff weigh:\u003c/p>\u003cul>\u003cli>how serious the break was,\u003c/li>\u003cli>whether it was on purpose,\u003c/li>\u003cli>the evidence available, and\u003c/li>\u003cli>your history. Repeat breaks are punished more heavily.\u003c/li>\u003c/ul>\u003cp>Staff may skip steps for serious breaks.\u003c/p>"
+      },
+      {
+       "id": "PUN-03",
+       "t": "Reporting a Rule Break",
+       "f": "ok",
+       "b": "\u003cp>Finish the scene first, then report it to staff.\u003c/p>\u003cul>\u003cli>Say what happened, when, who was involved, and the rule IDs you think apply.\u003c/li>\u003cli>Include evidence. A clip is best.\u003c/li>\u003cli>Do not argue rules in game, in OOC chat or in public channels.\u003c/li>\u003c/ul>"
+      },
+      {
+       "id": "OOC-02",
+       "t": "Appeals",
+       "f": "ok",
+       "b": "\u003cp>If you disagree with a punishment or an Illegal Team ruling, use the official appeals process. Do not argue it in public chats, game voice or other player-facing channels.\u003c/p>"
       }
      ]
     },
     {
      "id": "strikes",
      "name": "Gang Strikes",
-     "emoji": "⚠️",
      "prefix": "STR",
+     "emoji": "⚠️",
      "rules": [
       {
        "id": "STR-01",
        "t": "What a Gang Strike Is",
-       "b": "\u003cp>Gang strikes are formal disciplinary actions issued by the MSRP Illegal Team with \u003cstrong>Illegal Management approval\u003c/strong>.\u003c/p>\u003cp>Strikes are meant to correct ongoing issues while holding gang leadership accountable.\u003c/p>"
+       "f": "ok",
+       "b": "\u003cp>A gang strike is formal discipline issued by the Illegal Team with \u003cstrong>Illegal Management approval\u003c/strong>. Strikes fix ongoing problems and hold gang leadership accountable.\u003c/p>"
       },
       {
        "id": "STR-02",
        "t": "Grounds for a Strike",
-       "b": "\u003cul>\u003cli>Repeated compound rule violations.\u003c/li>\u003cli>Gang baiting or PD baiting.\u003c/li>\u003cli>Leadership failing to correct repeated member behavior.\u003c/li>\u003cli>Poor gang health, activity, recruitment, or economy after multiple warnings.\u003c/li>\u003cli>Repeated NCOs involving harassment, forced scenes, toxicity, or similar concerns.\u003c/li>\u003cli>Severe behavior may result in a strike without prior warnings.\u003c/li>\u003c/ul>",
-       "f": "warn"
+       "f": "warn",
+       "b": "\u003cul>\u003cli>Repeated compound rule violations.\u003c/li>\u003cli>Gang baiting or PD baiting (BAI-01).\u003c/li>\u003cli>Leadership failing to correct repeated member behavior.\u003c/li>\u003cli>Poor gang health, activity, recruitment or economy after multiple warnings.\u003c/li>\u003cli>Repeated NCOs involving harassment, forced scenes, toxicity or similar.\u003c/li>\u003cli>Breaking an NCO (NCO-10).\u003c/li>\u003c/ul>\u003cp>Serious behavior can lead to a strike without prior warnings.\u003c/p>"
       },
       {
        "id": "STR-08",
        "t": "Strike Progression",
-       "b": "\u003cul>\u003cli>\u003cstrong>Warning #1\u003c/strong> — leadership is notified and expected to correct the issue.\u003c/li>\u003cli>\u003cstrong>Warning #2\u003c/strong> — continued issues may result in formal strike progression.\u003c/li>\u003cli>\u003cstrong>Strike #1 · Probation\u003c/strong> — the gang is placed under increased Illegal Team supervision.\u003c/li>\u003cli>\u003cstrong>Strike #2 · Second Penalty\u003c/strong> — continued violations place the panel at serious risk of disbandment.\u003c/li>\u003cli>\u003cstrong>Strike #3 · Disbandment\u003c/strong> — the gang panel may be removed and the compound released.\u003c/li>\u003c/ul>"
+       "f": "ok",
+       "b": "\u003cul>\u003cli>\u003cstrong>Warning 1\u003c/strong>: leadership is told and expected to fix the issue.\u003c/li>\u003cli>\u003cstrong>Warning 2\u003c/strong>: continued issues may lead to a formal strike.\u003c/li>\u003cli>\u003cstrong>Strike 1 · Probation\u003c/strong>: the gang is placed under closer Illegal Team supervision.\u003c/li>\u003cli>\u003cstrong>Strike 2 · Second Penalty\u003c/strong>: the panel is at serious risk of disbandment.\u003c/li>\u003cli>\u003cstrong>Strike 3 · Disbandment\u003c/strong>: the gang panel may be removed and the compound released.\u003c/li>\u003c/ul>"
       },
       {
        "id": "STR-09",
        "t": "Important Clarifications",
-       "b": "\u003cul>\u003cli>Strikes do not have to be for the same violation.\u003c/li>\u003cli>Strikes apply to the overall gang panel, not one specific offense.\u003c/li>\u003cli>Severity, evidence, previous warnings, and panel history may be considered.\u003c/li>\u003cli>All official strikes require Illegal Management approval.\u003c/li>\u003c/ul>"
+       "f": "ok",
+       "b": "\u003cul>\u003cli>Strikes do not have to be for the same violation. They apply to the whole gang panel.\u003c/li>\u003cli>Severity, evidence, previous warnings and panel history may all be considered.\u003c/li>\u003cli>Every official strike needs Illegal Management approval.\u003c/li>\u003c/ul>"
       }
      ]
     }
-   ],
-   "emoji": "😈"
+   ]
   },
   {
    "id": "updates",
@@ -1290,6 +1506,21 @@
    "icon": "updates",
    "blurb": "Below is a log of updates made to the rulebook.",
    "changelog": [
+    {
+     "date": "11/29/2026",
+     "title": "Rulebook reorganised into eight sections",
+     "adds": [
+      "The rulebook now has eight sections: \u003cstrong>General Conduct, Roleplay Rules, Combat and Engagement, Police and EMS, Criminal Activity, Gangs and Territories, Exploits and Cheating,\u003c/strong> and \u003cstrong>Punishments and Appeals\u003c/strong>.",
+      "Rules that were written more than once now live in one place. Old rule numbers still work: type one into search, or open an old link, and it takes you to the rule.",
+      "Use the section tabs along the top to move around. Where a rule mentions another rule, click its name to jump there.",
+      "\u003cstrong>New Life Rule is now 10 minutes\u003c/strong> (was 15). This also replaces the old 15-minute gap between interactions with the same people.",
+      "New rules: No Voice Changers, Powergaming, FailRP, No Forced RP, When No Interaction Is Needed, Shooting at Police, No Robbing or Killing Without Cause (police), EMS Are Not Targets, Do Not Interfere With Treatment, Hostages, Banned Advantages, Report Exploits, and the Punishments and Appeals rules.",
+      "Removed: Corrupt Police RP and Rivalries Should Be Fun.",
+      "Interactions inside a green zone (GZ) are invalid and never count toward the 30 seconds.",
+      "Fear RP is now spelled out: two or more guns on you means you comply.",
+      "The 30-second interaction starts when words are spoken, and its exceptions are listed in one place."
+     ]
+    },
     {
      "date": "08/31/2026",
      "title": "Staying in character is now its own rule",
@@ -1497,7 +1728,9 @@ function refreshStats(){
 function buildIndex(){
   const idx = [];
   BOOK.forEach(sec=>(sec.groups||[]).forEach(gr=>gr.rules.forEach(r=>{
-    idx.push({sec,gr,r,text:(r.id+' '+r.t+' '+String(r.b).replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ')});
+    /* old IDs a rule absorbed (`was`) and its example are searchable too */
+    idx.push({sec,gr,r,text:(r.id+' '+r.t+' '+(r.was||[]).join(' ')+' '
+      +String(r.b+' '+(r.ex||'')).replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ')});
   })));
   return idx;
 }
@@ -1546,6 +1779,18 @@ function renderNav(activeId){
       + '</button>' + subs;
   }).join('');
   renderMeter();
+  renderTabs(activeId);
+}
+
+function renderTabs(activeId){
+  const tabs = $('#tabs');
+  if(!tabs) return;
+  tabs.innerHTML = '<button class="tab" data-goto=""'+(activeId?'':' aria-current="page"')+'>'+glyph('🏠','sm')+'Home</button>'
+    + BOOK.map(sec=>'<button class="tab" data-goto="'+sec.id+'"'+(sec.id===activeId?' aria-current="page"':'')+'>'
+      + glyph(sec.emoji,'sm') + esc(sec.name) + '</button>').join('');
+  const cur = tabs.querySelector('[aria-current]');
+  if(cur) tabs.scrollLeft = cur.offsetLeft - tabs.clientWidth/2 + cur.offsetWidth/2;
+  syncBarHeight();
 }
 
 /* ---------------- views ---------------- */
@@ -1555,7 +1800,7 @@ function viewHome(){
     + '<div class="stamp"><span class="dot"></span> Last updated '+esc(lastUpdated())+' · '+totalRules()+' rules</div>'
     + '<div class="eyebrow">Mainstreet RP</div>'
     + '<h1>The Rulebook</h1>'
-    + '<p class="lede">Everything you agree to by spawning into the city. Read it through once, then search it whenever a scene goes sideways. Every rule has an ID — if staff tell you that you broke <strong>CMB-02</strong>, this is where you find out what that means.</p>'
+    + '<p class="lede">Everything you agree to by spawning into the city. Read it through once, then search it whenever a scene goes sideways. If staff quote a rule number, type it into search to find the rule.</p>'
     + '<div class="cards">' + BOOK.map(sec=>
         '<button class="card" data-goto="'+sec.id+'">' + glyph(sec.emoji,'big')
         + '<span style="flex:1"><h3>'+esc(sec.name)+'</h3><p>'+esc(sec.blurb)+'</p>'
@@ -1563,21 +1808,31 @@ function viewHome(){
       ).join('') + '</div>'
     + '<section class="quick"><h2>If you read nothing else</h2>'
     + '<p class="sub">The rules that come up in almost every report.</p><ol>'
-    + '<li><b>Stay in character.</b> From spawn to logout. Never go OOC to argue, explain yourself, or get out of what is happening to your character.</li>'
-    + '<li><b>30-second interaction.</b> Out of the car, a real conversation, a valid RP reason — before anyone shoots.</li>'
-    + '<li><b>Value your life.</b> Outnumbered and outgunned means your character acts like it.</li>'
-    + '<li><b>New Life Rule.</b> You forget how you died and stay away from the scene for 15 minutes.</li>'
+    + '<li><b>Stay in character.</b> From spawn to logout. OOC only in approved support situations or staff sits.</li>'
+    + '<li><b>30-second interaction.</b> Words spoken, out of the car and out of a green zone, a valid RP reason, before anyone shoots.</li>'
+    + '<li><b>Fear RP.</b> Two or more guns on you means you comply.</li>'
+    + '<li><b>New Life Rule.</b> 10 minutes before you engage anyone from a past scene again.</li>'
     + '<li><b>No metagaming.</b> Discord, streams and out-of-city calls don\'t exist to your character.</li>'
-    + '<li><b>Never log out mid-scene.</b> Wait until the situation has fully concluded.</li>'
-    + '<li><b>Three warnings on a compound.</b> Someone must be warned to leave three times before they can be shot — and that is void the moment they are actually leaving. It works both ways.</li>'
-    + '<li><b>KOS and NCO are never self-issued.</b> Both need Illegal Team documentation and management approval.</li>'
-    + '</ol><div class="legend"><span class="txt">Markers used through the book:</span>'
-    + MARKERS.map(markerChip).join('')
-    + '</div></section></header></div>';
+    + '<li><b>Never leave a scene early.</b> No logging out, switching characters or going OOC to escape.</li>'
+    + '<li><b>Three warnings on a compound.</b> Only then can the owners shoot, and never at someone who is leaving.</li>'
+    + '<li><b>KOS and NCO are never self-issued.</b> Both need Illegal Management approval.</li>'
+    + '</ol></section></header></div>';
+}
+
+/* Rule text refers to other rules by ID ("(CMB-02)"). Readers never see IDs,
+   so each reference becomes a link that shows that rule's name. An ID that
+   no longer resolves is left as plain text. */
+function linkRefs(html){
+  return String(html).replace(/\b([A-Z]{2,4}-\d{2})\b/g, (m, id)=>{
+    const f = findRule(id);
+    return f ? '<button class="xref" data-goto="'+f.sec.id+'" data-rule="'+f.r.id+'">'+esc(f.r.t)+'</button>' : m;
+  });
 }
 
 function ruleHTML(sec,gr,r,i,n){
-  const flag = r.f ? markerChip(markerById(r.f)) : '';
+  /* IDs and markers are for staff: shown only while editing */
+  const flag = (editing && r.f) ? markerChip(markerById(r.f)) : '';
+  const rid  = editing ? '<span class="rid">'+esc(r.id)+'</span>' : '';
   const tools = !mayEdit(sec.id) ? '' : '<span class="rule-tools">'
     + '<button class="icon-btn" data-redit="'+r.id+'" title="Edit this rule" aria-label="Edit rule '+esc(r.id)+'">✎</button>'
     + '<button class="icon-btn" data-rmove="'+r.id+'" data-dir="-1" title="Move up" aria-label="Move rule up"'+(i===0?' disabled':'')+'>↑</button>'
@@ -1587,10 +1842,12 @@ function ruleHTML(sec,gr,r,i,n){
         : '<button class="icon-btn" disabled title="Only the owner can remove rules">✕</button>')
     + '</span>';
 
-  const form = (openRule===r.id) ? ruleFormHTML(r) : '<div class="body">'+r.b+'</div>';
+  const form = (openRule===r.id) ? ruleFormHTML(r) : '<div class="body">'+linkRefs(r.b)+'</div>'
+    + (r.ex ? '<details class="ex"><summary>Example</summary><div class="body">'+linkRefs(r.ex)+'</div></details>' : '')
+    + ((editing && (r.was||[]).length) ? '<p class="was">Also cited as '+r.was.map(esc).join(', ')+'</p>' : '');
 
   return '<article class="rule" id="'+sec.id+'/'+r.id+'" data-rule="'+r.id+'" data-group="'+gr.id+'">'
-    + '<div class="rule-head"><span class="rid">'+esc(r.id)+'</span><h4>'+esc(r.t)+'</h4>'+flag
+    + '<div class="rule-head">'+rid+'<h4>'+esc(r.t)+'</h4>'+flag
     + '<button class="link-btn" data-copy="'+sec.id+'/'+r.id+'" title="Copy link to this rule" aria-label="Copy link to rule '+esc(r.id)+'">'
     + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'
     + '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>'
@@ -1598,17 +1855,13 @@ function ruleHTML(sec,gr,r,i,n){
 }
 
 function ruleFormHTML(r){
-  const pick = (id,label,tone) =>
-    '<button class="pick tone-'+tone+((r.f||'')===id?' on':'')+'" data-setflag="'+esc(id)+'">'+label+'</button>';
+  /* markers are no longer shown to readers, so the editor no longer offers them */
   return '<div class="form">'
     + '<div><label for="f-t">Rule title</label><input id="f-t" type="text" data-bind="t" value="'+esc(r.t)+'"></div>'
-    + '<div><label>Marker</label><div class="picks">'
-    +   MARKERS.map(m=>pick(m.id, (m.emoji?esc(m.emoji)+' ':'')+esc(m.label), esc(m.tone||'grey'))).join('')
-    +   pick('','No marker','none')
-    +   '<button class="btn ghost" id="markersBtn" style="margin-left:auto">Edit markers…</button>'
-    + '</div></div>'
     + '<div><label for="f-b">Rule text</label><textarea id="f-b" data-bind="b">'+esc(htmlToText(r.b))+'</textarea>'
     + '<p class="hint">Blank line starts a new paragraph · a line starting with “- ” becomes a bullet · &lt;strong&gt;bold&lt;/strong&gt;, &lt;em&gt;italic&lt;/em&gt; and &lt;code&gt;/commands&lt;/code&gt; work inline.</p></div>'
+    + '<div><label for="f-ex">Example (optional)</label><textarea id="f-ex" data-bind="ex" style="min-height:80px">'+esc(htmlToText(r.ex||''))+'</textarea>'
+    + '<p class="hint">Shown under the rule as a closed “Example” box. Leave empty for none — only add one where the rule needs it.</p></div>'
     + '<div class="actions"><button class="btn" data-rclose="1">Done</button></div>'
     + '</div>';
 }
@@ -1626,7 +1879,7 @@ function groupHTML(sec,g,gi){
                    : '<button class="icon-btn" disabled title="Only the owner can remove pages">✕</button>')
       + '</span></div>'
     : '<div class="group-head"><h2>'+glyph(g.emoji,'h2')+esc(g.name)+'</h2>'
-      + '<span class="gid">'+g.rules.length+' rule'+(g.rules.length===1?'':'s')+' · '+esc(prefixesOf(g))+'</span></div>';
+      + '<span class="gid">'+g.rules.length+' rule'+(g.rules.length===1?'':'s')+'</span></div>';
 
   const add = (editing && mayEdit(sec.id)) ? '<div class="add-row"><button class="btn" data-gadd="'+g.id+'">+ Add rule to this page</button></div>' : '';
 
@@ -1673,7 +1926,11 @@ function viewSection(sec){
       + '<input class="ed-input ed-h1" data-sname value="'+esc(sec.name)+'" aria-label="Section name"></div>'
       + '<textarea class="ed-input" data-sblurb aria-label="Section description" style="min-height:70px">'+esc(sec.blurb)+'</textarea></header>'
     : '<header class="sec-head"><div class="eyebrow">Section '+(i+1)+' of '+BOOK.length+'</div>'
-      + '<h1>'+glyph(sec.emoji,'h1')+esc(sec.name)+'</h1><p class="lede">'+esc(sec.blurb)+'</p></header>';
+      + '<h1>'+glyph(sec.emoji,'h1')+esc(sec.name)+'</h1><p class="lede">'+esc(sec.blurb)+'</p>'
+      + ((sec.groups||[]).length > 1 ? '<nav class="jump" aria-label="Pages in this section">'
+          + sec.groups.map(g=>'<button data-goto="'+sec.id+'" data-group="'+g.id+'">'+glyph(g.emoji,'sm')+esc(g.name)+'</button>').join('')
+          + '</nav>' : '')
+      + '</header>';
 
   const locked = (editing && !mayEdit(sec.id))
     ? '<div class="no-rights">You are set up to edit other sections, so ' + esc(sec.name)
@@ -1830,17 +2087,19 @@ function viewSearch(query){
   const hits = INDEX.filter(e=>e.text.toLowerCase().includes(q));
   if(!hits.length){
     return '<div class="wrap"><div class="results-head"><div class="eyebrow">Search</div><h1>No matches</h1>'
-      + '<p class="lede">Nothing in the book mentions “'+esc(query)+'”. Try a shorter word, or a rule ID like CMB-02.</p></div></div>';
+      + '<p class="lede">Nothing in the book mentions “'+esc(query)+'”. Try a shorter word, or a rule number like CMB-02.</p></div></div>';
   }
   return '<div class="wrap"><div class="results-head"><div class="eyebrow">Search</div><h1>'
     + hits.length + ' result' + (hits.length>1?'s':'') + '</h1></div>'
     + hits.map(e=>{
-        const plain = e.text.replace(e.r.id,'').replace(e.r.t,'').trim();
+        const plain = String(e.r.b+' '+(e.r.ex||'')).replace(/<[^>]+>/g,' ')
+          .replace(/\b[A-Z]{2,4}-\d{2}\b/g, id=>{ const f = findRule(id); return f ? f.r.t : id; })
+          .replace(/\s+/g,' ').trim();
         const at = plain.toLowerCase().indexOf(q);
         const from = Math.max(0, at-70);
         const snip = (from>0?'…':'') + plain.slice(from, from+200) + (plain.length>from+200?'…':'');
         return '<button class="hit" data-goto="'+e.sec.id+'" data-rule="'+e.r.id+'">'
-          + '<div class="h-crumb">'+esc(e.sec.emoji||'')+' '+esc(e.sec.name)+' · '+esc(e.gr.name)+' · '+esc(e.r.id)+'</div>'
+          + '<div class="h-crumb">'+esc(e.sec.emoji||'')+' '+esc(e.sec.name)+' · '+esc(e.gr.name)+'</div>'
           + '<div class="h-title">'+esc(e.r.t)+'</div><div class="h-snip">'+esc(snip)+'</div></button>';
       }).join('') + '</div>';
 }
@@ -1876,7 +2135,14 @@ let route = {sec:null, rule:null, group:null, admin:false};
 function readUrl(){
   const h = decodeURIComponent(location.hash.replace(/^#/,''));
   const parts = h.split('/');
-  route = {sec: BOOK.some(x=>x.id===parts[0]) ? parts[0] : null, rule: parts[1]||null, group:null, admin: parts[0]==="admin"};
+  /* Old links keep working after a reshuffle: a section answers to its old
+     ids (`alias`), and a rule is found by its id or the ids it absorbed
+     (`was`), wherever it lives now. #CMB-02 on its own works too. */
+  let sec = BOOK.find(x=>x.id===parts[0]) || BOOK.find(x=>(x.alias||[]).indexOf(parts[0])>-1);
+  let rule = parts[1] || null;
+  const f = findRule(rule || parts[0]);
+  if(f && (rule || !sec)){ sec = f.sec; rule = f.r.id; }
+  route = {sec: sec ? sec.id : null, rule: rule, group:null, admin: parts[0]==="admin"};
 }
 
 function render(){
@@ -1970,15 +2236,23 @@ function findRule(id){
       if(i>-1) return {sec, g, r:g.rules[i], i};
     }
   }
+  /* an old ID that was merged into another rule */
+  for(const sec of BOOK){
+    for(const g of (sec.groups||[])){
+      const i = g.rules.findIndex(r=>(r.was||[]).indexOf(id)>-1);
+      if(i>-1) return {sec, g, r:g.rules[i], i};
+    }
+  }
   return null;
 }
 
 function nextId(prefix){
   let max = 0;
-  BOOK.forEach(s=>(s.groups||[]).forEach(g=>g.rules.forEach(r=>{
-    const m = String(r.id).match(/^(.+)-(\d+)$/);
+  /* merged-away IDs still resolve, so they are never handed out again */
+  BOOK.forEach(s=>(s.groups||[]).forEach(g=>g.rules.forEach(r=>[r.id].concat(r.was||[]).forEach(id=>{
+    const m = String(id).match(/^(.+)-(\d+)$/);
     if(m && m[1]===prefix) max = Math.max(max, parseInt(m[2],10));
-  })));
+  }))));
   return prefix + '-' + String(max+1).padStart(2,'0');
 }
 
@@ -2287,6 +2561,7 @@ function diffBooks(before, after, markersBefore, markersAfter){
     const a = A[id].r, b = B[id].r, bits = [];
     if(a.t !== b.t) bits.push('title, now ' + q(b.t));
     if(a.b !== b.b) bits.push('rule text');
+    if((a.ex||'') !== (b.ex||'')) bits.push('example');
     if((a.f||'') !== (b.f||'')){
       const name = x => x ? ((markersAfter.find(m=>m.id===x)||{}).label || x) : 'none';
       bits.push('marker ' + name(a.f) + ' → ' + name(b.f));
@@ -2764,6 +3039,7 @@ document.addEventListener('input', e=>{
     const f = art && findRule(art.dataset.rule);
     if(f){
       if(bind === 'b') f.r.b = normalizeBody(el.value);
+      else if(bind === 'ex'){ if(el.value.trim()) f.r.ex = normalizeBody(el.value); else delete f.r.ex; }
       else if(bind === 'f'){ if(el.value) f.r.f = el.value; else delete f.r.f; }
       else f.r.t = el.value;
       markDirty();

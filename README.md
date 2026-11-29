@@ -5,8 +5,23 @@ rule carrying its own permanent ID.
 
 **Live:** https://mainstreet-rules.github.io/
 
-76 rules across ⭐ General Rules, 🏛️ Government and 😈 Illegal, plus the
-Rulebook Updates changelog.
+74 rules across eight sections (General Conduct, Roleplay Rules, Combat and
+Engagement, Police and EMS, Criminal Activity, Gangs and Territories, Exploits and
+Cheating, Punishments and Appeals), plus the Rulebook Updates changelog.
+
+Each rule in `src/book.json` is `{id, t, f, b}` plus two optional fields:
+
+- `ex` — a worked example, shown under the rule in a closed "Example" box. Use sparingly.
+- `was` — old IDs merged into this rule. They still resolve: `#illegal/CMB-04` opens
+  GEN-03, search finds them, and the editor never hands them out again.
+
+A section's optional `alias` lists its old section IDs, so `#government` still opens
+Police and EMS. Any rule can also be linked bare, as `#CMB-02`.
+
+Readers never see rule IDs or markers (`f`): those show only in the editor. An ID
+written in rule text, like `(CMB-02)`, renders as a link carrying that rule's name.
+Navigation is the row of section tabs in the top bar, plus a "jump to page" row
+under each section heading.
 
 ---
 
